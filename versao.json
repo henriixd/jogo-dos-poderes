@@ -1,10 +1,12 @@
 {
-"v": "0.6.8",
+"v": "0.7.0",
 "casca": 1,
 "notas": [
-"Voo em 360 graus: faça looping e voe de cabeça para baixo",
-"Olhe para cima voando e continue puxando: o mundo vira de ponta-cabeça",
-"Parou no ar ou pousou de cabeça para baixo? O personagem desvira sozinho"
+"Visual novo: HUD quase invisível, que recua sozinha quando não há perigo",
+"Lobby novo com o seu personagem na frente do castelo",
+"Pausa organizada em Missões, Golpes e Ajustes",
+"A recarga dos golpes agora é desenhada na borda de cada losango",
+"Troque de conta e jogue junto direto do lobby"
 ],
 "arquivos": {
 "animacoes.glb": {
@@ -75,29 +77,29 @@
 "h": "2e3cd1c8c9501b067e53437800676d10fc5aff65c0cead4d1dd49db6f9e32e03",
 "t": 764776
 },
+"fontes/figtree-latin-500-normal.woff2": {
+"h": "953a6a4294b1205a1b4d4b9e5529478e8c9e1c5a67a9aa24a551414cd85b6f51",
+"t": 11432
+},
+"fontes/figtree-latin-700-normal.woff2": {
+"h": "7ec4f08d09f91d349917dd6592f6aaae66d8fe1bbd58fa24707961e79236616e",
+"t": 11376
+},
 "fontes/fontes.css": {
-"h": "cc14ce6c828d61bb127e500abed7334a9c46a918be3147454df69d9f6272c1df",
-"t": 320
+"h": "30d28d5a1331db70cb4ca069ecdf032cc47909155c8e5d128c0b278aa356258c",
+"t": 322
 },
-"fontes/lilita-one-latin-400-normal.woff2": {
-"h": "d2575d4fa3632580aafcbcdf6978b3b57e144b90cf5bd9c2c98194f28b869704",
-"t": 10672
-},
-"fontes/nunito-latin-600-normal.woff2": {
-"h": "45f437de32ff5973eb5616b43c1308bf9fe897442f3d78a603c4cd0a06d66573",
-"t": 16556
-},
-"fontes/nunito-latin-800-normal.woff2": {
-"h": "2363d3ed037283ebb961e8c4b4917e40a8bc8853cf9965cf1ea7b4daa1df630a",
-"t": 16520
+"fontes/marcellus-latin-400-normal.woff2": {
+"h": "8a539799d12e3a144273288055490f57e1eee84da7a9145f085bc522e80719c3",
+"t": 14552
 },
 "haru.glb": {
 "h": "c2d697f4175768c769589bfa17c6b67e845c896dc1c0184c35a0b352fe3be97a",
 "t": 1424920
 },
 "index.html": {
-"h": "01ba585bac7cccf833a6d0529a11273618458854eda54dc7ad49295df81e7f5e",
-"t": 438208
+"h": "a042cea3917b912883b24e861c1489d32d6dfd4a2bc4ae2c0fd7d9d582dab3cf",
+"t": 464695
 },
 "kai.glb": {
 "h": "2e05f3012af1676d99ec8fba142fe01995894862e0847742ae74810acdfd13d8",
