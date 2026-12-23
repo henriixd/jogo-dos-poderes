@@ -1,10 +1,9 @@
 {
-"v": "0.6.1",
+"v": "0.6.2",
 "casca": 1,
 "notas": [
-"O jogo agora se atualiza sozinho: baixa só o que mudou, no PC e no celular.",
-"Jogar junto: até 4 pessoas na mesma sala, com código de 5 letras.",
-"Elementos novos: água, terra, luz e sombra."
+"Luz, sombra, água e terra não soltam mais faíscas de raio: cada elemento tem o próprio brilho.",
+"O inimigo atingido pela luz brilha dourado; pela sombra, roxo."
 ],
 "arquivos": {
 "animacoes.glb": {
@@ -96,8 +95,8 @@
 "t": 1424920
 },
 "index.html": {
-"h": "7bebda058a99c43d993da92572a57a4e38d703008bb8a31fe4235ebc362760bb",
-"t": 407300
+"h": "6fc3cb01b61a87f55b7cef450a389b6d2c229e2f25894910e057bcb5b5cbca20",
+"t": 408176
 },
 "kai.glb": {
 "h": "2e05f3012af1676d99ec8fba142fe01995894862e0847742ae74810acdfd13d8",
