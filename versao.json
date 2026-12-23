@@ -1,11 +1,10 @@
 {
-"v": "0.8.1",
+"v": "0.8.2",
 "casca": 1,
 "notas": [
-"Celular: arrumadas as mãos que piscavam",
-"Celular: bem mais leve, com menos luzes e sombras mais baratas",
-"Celular: botões de golpe menores e quase invisíveis, que acendem no toque",
-"Celular: em Ajustes dá para mostrar os quadros por segundo"
+"Turbo: o jogo faz menos da metade do trabalho em cada quadro, com o mesmo visual",
+"Árvores e mato são desenhados juntos, com quase metade dos pedidos à placa de vídeo",
+"No celular, quadros mais constantes em telas de 120 Hz"
 ],
 "arquivos": {
 "animacoes.glb": {
@@ -97,8 +96,8 @@
 "t": 1424920
 },
 "index.html": {
-"h": "acf6e0a8fb3aa0ad4b29b37ddfb177b178069d7b7e88df03752f4a7387a79bc6",
-"t": 506139
+"h": "7c985e4cb6b4cc5d55e1250b2c869e6f72e097c312290a16934666697beca5b4",
+"t": 509335
 },
 "kai.glb": {
 "h": "2e05f3012af1676d99ec8fba142fe01995894862e0847742ae74810acdfd13d8",
