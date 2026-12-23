@@ -34,7 +34,7 @@ canvas#tela{position:fixed;inset:0;width:100%;height:100%;display:block}
   <div id="relogio" hidden></div>
   <div id="chefe" hidden><strong id="chnome"></strong><div><u></u><i></i></div></div>
   <div id="marca" hidden><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M12 1.500 22 12 12 22.500 2 12Z" fill="var(--sun)" stroke="#2f2145" stroke-width="2.200"/><path d="M12 7v5.500M12 16v.2" stroke="#2f2145" stroke-width="2.800" stroke-linecap="round"/></svg><span id="mdist"></span></div>
-  <div id="luzpp"></div><div id="setas"></div><div id="mira" hidden><i></i><i></i><i></i><i></i><b></b></div>
+  <div id="ventocx"><div id="ventopp"></div></div><div id="luzpp"></div><div id="setas"></div><div id="mira" hidden><i></i><i></i><i></i><i></i><b></b></div>
   <div id="usar" hidden><b>E</b><span id="utexto"></span></div>
   <div id="leg" role="status"></div>
   <div id="golpes"></div>
@@ -76,6 +76,7 @@ canvas#tela{position:fixed;inset:0;width:100%;height:100%;display:block}
 #mira.alvo i,#mira.alvo::before{background:#ff6b6b}
 #mira b{position:absolute;width:34px;height:34px;margin:-17px;opacity:0;background:linear-gradient(45deg,transparent 47%,#fff 47% 53%,transparent 53%),linear-gradient(-45deg,transparent 47%,#fff 47% 53%,transparent 53%);-webkit-mask:radial-gradient(circle,transparent 8px,#000 8.5px);mask:radial-gradient(circle,transparent 8px,#000 8.5px)}#mira.acertou b{animation:acerto .2s}#mira.forte.acertou b{animation:acerto .3s;filter:drop-shadow(0 0 3px #ffd166)}@keyframes acerto{0%{opacity:1;transform:scale(1.5)}60%{opacity:1;transform:scale(1)}100%{opacity:0}}
 #setas{position:absolute;left:50%;top:50%;width:0;height:0}.seta{position:absolute;width:0;height:0}.seta::before{content:"";position:absolute;left:-46px;top:-150px;width:92px;height:22px;background:#ff4d5a;clip-path:polygon(50% 0,100% 100%,78% 88%,50% 62%,22% 88%,0 100%);filter:drop-shadow(0 0 6px #ff2030)}
+#ventocx{position:fixed;inset:0;overflow:hidden;pointer-events:none;-webkit-mask:radial-gradient(ellipse 72% 72% at 50% 50%,transparent 52%,#000 100%);mask:radial-gradient(ellipse 72% 72% at 50% 50%,transparent 52%,#000 100%)}#ventopp{position:absolute;left:50%;top:50%;width:150vmax;height:150vmax;margin:-75vmax;opacity:0}
 #luzpp{position:fixed;inset:0;pointer-events:none;opacity:0;background:radial-gradient(ellipse at 50% 50%,#fff0 42%,#fff3c455 66%,#ffe28ab0 88%,#fff6d8e8)}
 #golpes{position:absolute;right:20px;bottom:16px;display:flex;align-items:flex-end;gap:12px}
 .slot{width:78px;display:grid;justify-items:center;text-align:center;row-gap:1px}
@@ -186,7 +187,7 @@ select{font:800 16px Nunito,sans-serif;min-height:42px;border:0;border-radius:10
     <p>Cada conta nasce com um personagem e um elemento sorteados. Eles são seus para sempre.</p>
     <div id="lista" hidden></div>
     <button id="jogar" disabled>Carregando…</button>
-    <p id="cred">Personagem Yong, de Dai Yong Xiang. Outros personagens de VRoid Project e H0541yomi (CC0), pixiv e hinzka. Animações do Mixamo, do Quaternius e do jogo. Vila e natureza de Quaternius. Enfeites do castelo de Kay Lousberg. Vozes geradas por computador (Kokoro). Monstros de Grab3D (CC0, feitos com ajuda de IA). Sons e músicas do OpenGameArt (CC0). Céu de aiboom.ai. Versão 0.6.3.</p>
+    <p id="cred">Personagem Yong, de Dai Yong Xiang. Outros personagens de VRoid Project e H0541yomi (CC0), pixiv e hinzka. Animações do Mixamo, do Quaternius e do jogo. Vila e natureza de Quaternius. Enfeites do castelo de Kay Lousberg. Vozes geradas por computador (Kokoro). Monstros de Grab3D (CC0, feitos com ajuda de IA). Sons e músicas do OpenGameArt (CC0). Céu de aiboom.ai. Versão 0.6.4.</p>
   </section>
   <section id="m-nova" hidden>
     <h1>Quem está despertando?</h1>
@@ -518,7 +519,7 @@ function camera(dt){
   let q=[J.p[0]+c*olho[0]+s*f,J.p[1]+olho[1],J.p[2]-s*olho[0]+c*f];
   if(!J.primeira){const R=DIST+voo.peso*(1.2+1.6*voo.plano),d=[c*OMBRO-s*cp*R,sp*R,-s*OMBRO-c*cp*R],n=Math.hypot(...d);d.forEach((v,i)=>d[i]=v/n);
     const alvo=livre(o,d,n);J.dist=alvo<J.dist?alvo:Math.min(alvo,J.dist+8*dt);q=o.map((v,i)=>v+d[i]*J.dist)}
-  aberto+=(voo.peso*(voo.on?1:0)*(8*limite(Math.hypot(...voo.v)/VOO.cruzeiro,0,1)+(J.primeira?27:14)*limite((Math.hypot(...voo.v)-VOO.cruzeiro)/(VOO.rapido-VOO.cruzeiro),0,1))-aberto)*(1-Math.exp(-dt*5));
+  aberto+=(voo.peso*(voo.on?1:0)*(8*limite(Math.hypot(...voo.v)/VOO.cruzeiro,0,1)+(J.primeira?17:14)*limite((Math.hypot(...voo.v)-VOO.cruzeiro)/(VOO.rapido-VOO.cruzeiro),0,1))-aberto)*(1-Math.exp(-dt*5));
   const abre=(J.primeira?80:65)+aberto+9*recuo;recuo*=Math.exp(-dt*7);if(Math.abs(cam.fov-abre)>.01){cam.fov=abre;cam.updateProjectionMatrix()}
   cam.position.set(q[0],q[1],-q[2]);const tr=tremor*.006;tremor*=Math.exp(-dt*6);cam.rotation.set(-J.pitch*G+(Math.random()-.5)*tr,-J.yaw*G+(Math.random()-.5)*tr,0)}
 function trocar(){J.primeira=!J.primeira;aplicarVisual()}
@@ -733,7 +734,7 @@ const FX=(()=>{
   function estouro(p,f){const e_=elem();if(e_!='raio'){const c=new T.Vector3(p[0],p[1]+.1,-p[2]);EF.ondaChao(c,.3,3.2*f,.45,EF.PAL[e_],.07);for(let i=0;i<14*f;i++){const a=Math.random()*6.283,d=new T.Vector3(Math.cos(a)*4*f,1+Math.random()*2,Math.sin(a)*4*f);e_=='fogo'?EF.labareda(c,d,.9,.5):e_=='vento'?EF.lamina(c,d,.8,.45,Math.random()*6):e_=='gelo'?EF.caco(c,d,1.2,.6):EF.nova(c,d,{vida:.5,e0:.26,e1:.05,c0:EF.PAL[e_][2],c1:EF.PAL[e_][1],g:3,ad:.4})}return}onda={t:0,f};N.set(0,1,0);anel2.position.set(p[0],p[1]+.06,-p[2]);for(let i=0;i<16*f;i++){const q=pegaF(),a=Math.random()*6.283;q.v=.3+Math.random()*.4;q.p.set(p[0],p[1]+.1,-p[2]);q.d.set(Math.cos(a)*4*f,1+Math.random()*2.5,Math.sin(a)*4*f)}}
   const anel2=anel.clone();anel2.material=anel.material.clone();anel2.rotation.x=-Math.PI/2;g.add(anel2);
   const bolas=[bilhete(),bilhete()],pisca=[bilhete(),bilhete()],jato=[[],[]],P1=V(),P2=V(),E1=V();let rj=0;
-  function jatos(dt){const liga=voo.on?(voo.fase=='agacha'?limite(voo.t/VOO.agacha,0,1)*.5:1):0;bolas.forEach(b=>b.visible=false);pisca.forEach(b=>b.visible=false);if(!liga||elem()!='raio')return false;
+  function jatos(dt){const liga=voo.on?(voo.fase=='agacha'?limite(voo.t/VOO.agacha,0,1)*.5:J.primeira?1-.72*PP.voa:1):0;bolas.forEach(b=>b.visible=false);pisca.forEach(b=>b.visible=false);if(!liga||elem()!='raio')return false;
     rj-=dt;const novo=rj<=0;if(novo)rj=.035;E1.set(0,-1,0).transformDirection(inclina.matrixWorld);const f=voo.forca;
     ['Left','Right'].forEach((l,i)=>{maos[l].getWorldPosition(P1);P1.addScaledVector(E1,.05);let L=(.75+1.15*f)*liga;const h=bater(P1,E1,3.2),perto=h<3.2&&N.lengthSq()>0;if(perto)L=h;P2.copy(P1).addScaledVector(E1,L);
       if(novo){const j=jato[i]=[],e=.011+.013*f;j.push([quebrar(P1,P2,.05+L*.07,4),e*1.5,perto?e*.8:.001]);for(let k=0;k<3+Math.round(2*f);k++){a1.set(rnd(),rnd(),rnd()).multiplyScalar(.12+L*.14).add(P2);j.push([quebrar(P1,a1,.07+L*.08,4),e*.55,.001])}
@@ -1186,7 +1187,7 @@ const placas=[...Array(12)].map(()=>{const m=new T.Mesh(geoPd,matPd);m.visible=f
 function armaduraNoCorpo(dt){J.pedra=Math.max(0,(J.pedra||0)-dt);placas.forEach((m,i)=>{m.visible=J.pedra>0;if(!m.visible)return;const k=Math.min(1,J.pedra*2,(9-J.pedra)*3),a=agora*2.2+i*2.1,h=.35+(i*.37)%1.35,r=(J.primeira?.95:.62)*k;m.position.set(J.p[0]+Math.cos(a)*r,J.p[1]+h,-J.p[2]+Math.sin(a)*r);m.rotation.set(a,a*1.3,0);m.scale.set(.15*k,.19*k,.09*k)});if(J.pedra>0&&Math.random()<dt*8)EF.fumaca(mA.set(J.p[0]+EF.rnd()*.5,J.p[1]+.2,-J.p[2]+EF.rnd()*.5),mB.set(0,.4,0),.5,.6,EF.cor(0xd9bf9c),.35)}
 /* voo: cada elemento empurra o corpo do seu jeito (o raio tem o jato próprio, em FX) */
 const eixoJ=new T.Vector3();
-function jatosDoVoo(dt){const e=elem();if(!voo.on||e=='raio'||e=='luz')return;const liga=voo.fase=='agacha'?.4:1,f=voo.forca,{V,rnd,PAL}=EF,pal=PAL[e],p1=J.primeira?.6:1;eixoJ.set(0,-1,0).transformDirection(inclina.matrixWorld);
+function jatosDoVoo(dt){const e=elem();if(!voo.on||e=='raio'||e=='luz'||J.primeira&&PP.voa>.22)return;const liga=voo.fase=='agacha'?.4:J.primeira?1-.85*PP.voa:1,f=voo.forca*(J.primeira?1-PP.voa:1),{V,rnd,PAL}=EF,pal=PAL[e],p1=J.primeira?.6-.35*PP.voa:1;eixoJ.set(0,-1,0).transformDirection(inclina.matrixWorld);
   for(const l of ['Left','Right']){maos[l].getWorldPosition(mA);mA.addScaledVector(eixoJ,.06);let L=(.8+1.3*f)*liga;const h=FX.bater(mA,eixoJ,3.2),perto=h<3.2&&FX.normal().lengthSq()>0;if(perto)L=Math.min(L*1.4,h);const q=agora*(e=='vento'?16:13)+(l=='Left'?0:2);
     if(e=='fogo'){const ei=[];for(let i=0;i<=6;i++){const u=i/6;ei.push(V().copy(mA).addScaledVector(eixoJ,L*u).add(EF.esfera().multiplyScalar(.05*u)))}EF.risco(ei,(.045+.03*f)*p1,.012,pal,.95);for(let i=0;i<2;i++)EF.risco(EF.espiral(mA,eixoJ,L*.9,.05,.14+.12*f,1.3,q+i*3.14,12),.012,.02,pal,.7);
       for(let i=0;i<2;i++)EF.labareda(mB.copy(mA).addScaledVector(eixoJ,Math.random()*L*.5),mC.copy(eixoJ).multiplyScalar(5+4*f).add(EF.esfera()),(.42+.35*f)*p1,.32);if(Math.random()<.18)EF.fumaca(mB.copy(mA).addScaledVector(eixoJ,L),mC.copy(eixoJ).multiplyScalar(2),.6,.8,undefined,.25);if(perto&&Math.random()<.6)EF.labareda(mB.copy(mA).addScaledVector(eixoJ,h),mC.set(rnd()*3,.8,rnd()*3),.8,.4)}
@@ -2030,7 +2031,10 @@ const pV=()=>new T.Vector3(),pq1=new T.Quaternion(),pq2=new T.Quaternion(),pm1=n
 function ossosPP(){if(PP.corpo===corpoJ)return PP.ossos;PP.corpo=corpoJ;PP.volta.length=0;const o={};corpoJ?.traverse(b=>{if(b.isBone)o[curto(b.name)]=b});return PP.ossos=o.LeftArm&&o.RightHand?o:null}
 /* gira um osso no mundo, guardando a pose que a animação deixou */
 function giraOsso(b,q){PP.volta.push([b,b.quaternion.clone()]);b.parent.getWorldQuaternion(pq2).invert();b.quaternion.copy(pq2.multiply(q).multiply(b.getWorldQuaternion(new T.Quaternion())));b.updateMatrixWorld(true)}
-function devolverPose(){for(let i=PP.volta.length-1;i>=0;i--)PP.volta[i][0].quaternion.copy(PP.volta[i][1]);PP.volta.length=0}
+function devolverPose(){for(let i=PP.volta.length-1;i>=0;i--){const[b,q,p]=PP.volta[i];if(p)b.position.copy(p);else b.quaternion.copy(q)}PP.volta.length=0}
+/* o ombro nunca passa na frente da câmera: senão dá para ver o braço por dentro da manga */
+function prenderOmbro(l,k){const A=PP.ossos[l+'Arm'],s=l=='Left'?-1:1,w=A.getWorldPosition(pV()),d=w.clone().sub(pE),x=d.dot(pR)*s,y=d.dot(pU),z=d.dot(pF),x1=limite(x,.17,.24),y1=limite(y,-.29,-.21),z1=limite(z,voo.on?.02:-.12,.11);if(x1==x&&y1==y&&z1==z)return;
+  w.addScaledVector(pR,(x1-x)*s*k).addScaledVector(pU,(y1-y)*k).addScaledVector(pF,(z1-z)*k);PP.volta.push([A,null,A.position.clone()]);A.position.copy(A.parent.worldToLocal(w));A.updateMatrixWorld(true)}
 /* leva a mão até um ponto dobrando o cotovelo; peso k; dedos e palma dizem para onde a mão olha */
 function bracoAte(l,alvo,k,polo,dedos,palma,km=k){const o=PP.ossos,A=o[l+'Arm'],B=o[l+'ForeArm'],H=o[l+'Hand'];const s=A.getWorldPosition(p1_),e=B.getWorldPosition(p2_),h=H.getWorldPosition(p3_),l1=e.distanceTo(s),l2=h.distanceTo(e);
   const t=p4_.copy(h).lerp(alvo,k),d=t.clone().sub(s),L=Math.min(d.length(),(l1+l2)*.985),u=d.normalize(),a=(l1*l1+L*L-l2*l2)/(2*L),alt=Math.sqrt(Math.max(0,l1*l1-a*a)),po=e.clone().sub(s);po.addScaledVector(u,-po.dot(u)).normalize();const pn=polo.clone().addScaledVector(u,-polo.dot(u)).normalize();po.lerp(pn,k).normalize();
@@ -2040,14 +2044,30 @@ function bracoAte(l,alvo,k,polo,dedos,palma,km=k){const o=PP.ossos,A=o[l+'Arm'],
 const mola_=(x,v,dt,f=170,a=17)=>{v+=(-x*f-v*a)*dt;return[x+v*dt,v]};
 /* ponto e direção no espaço da câmera: direita, cima, frente */
 const naCam=(x,y,z,o=pV())=>o.copy(pE).addScaledVector(pR,x).addScaledVector(pU,y).addScaledVector(pF,z),dirCam=(x,y,z)=>pV().addScaledVector(pR,x).addScaledVector(pU,y).addScaledVector(pF,z);
+/* o voo por dentro: decolagem, curva, freada e a arrancada que rasga o ar */
+Object.assign(PP,{vira:0,vyaw:null,vel:0,freia:0,fk:0,cruza:0,estourou:false,subiu:false,gt:0,nt:0,punhoD:0,punhoE:0});
+function sentirVoo(dt){const on=voo.on,v=on?Math.hypot(...voo.v):0,ac=dt>0?(v-PP.vel)/dt:0;PP.vel=v;let d=PP.vyaw===null?0:((J.yaw-PP.vyaw)%360+540)%360-180;PP.vyaw=J.yaw;
+  PP.vira+=((on?limite(d/Math.max(dt,.004),-260,260):0)-PP.vira)*(1-Math.exp(-dt*5));PP.freia+=((on&&ac<-9&&v>3?1:0)-PP.freia)*(1-Math.exp(-dt*(ac<-9?12:4)));PP.cruza+=((on?limite(v/9,0,1):0)-PP.cruza)*(1-Math.exp(-dt*5));PP.fk*=Math.exp(-dt*3.4);
+  if(!J.primeira||CENA.on){PP.subiu=on;PP.estourou=v>24;return}
+  if(on&&voo.fase=='voa'&&!PP.subiu){PP.subiu=true;PP.vmola-=1.1;PP.vchute-=34;PP.fk=9}if(!on)PP.subiu=false;
+  if(v>25&&!PP.estourou){PP.estourou=true;PP.fk=9;PP.vchute-=26;tremor=Math.max(tremor,1.1);SOM.toca('vento');SOM.toca('estouro',.35);const n=pV().set(voo.v[0],voo.v[1],-voo.v[2]).normalize(),a=pV().crossVectors(n,Math.abs(n.y)>.9?pV().set(1,0,0):pV().set(0,1,0)).normalize(),b=pV().crossVectors(n,a),P=EF.PAL[elem()];for(const [R,z,w] of [[1.5,5,.05],[2.3,9,.07],[3.2,14,.09]]){const l=[];for(let i=0;i<=40;i++){const t=i/40*6.2832;l.push(pV().copy(cam.position).addScaledVector(n,z).addScaledVector(a,Math.cos(t)*R).addScaledVector(b,Math.sin(t)*R))}EF.deixar(l,w,w,P,.5)}}
+  if(v<16)PP.estourou=false}
+/* fecha os dedos em volta da palma: 0 aberto, 1 punho */
+function fecharMao(l,k){if(k<.03)return;const o=PP.ossos,i=o[l+'HandIndex1'],p=o[l+'HandPinky1'],m=o[l+'HandMiddle1'],H=o[l+'Hand'];if(!i||!p)return;const ei=i.getWorldPosition(pV()).sub(p.getWorldPosition(pV())).normalize();
+  // o polegar dobra por cima dos outros dedos
+  const fr=m.getWorldPosition(pV()).sub(H.getWorldPosition(pV())).normalize(),pa=pV().crossVectors(ei,fr).multiplyScalar(l=='Left'?-1:1),t=[1,2,3,4].map(n=>o[l+'HandThumb'+n]);
+  [[.75,.15,.6],[.6,-.45,.65],[.2,-.95,.3]].forEach((q,n)=>{if(!t[n])return;const a=t[n+1]?t[n+1].getWorldPosition(pV()).sub(t[n].getWorldPosition(pV())).normalize():null;if(!a)return;const d=pV().addScaledVector(fr,q[0]).addScaledVector(ei,q[1]).addScaledVector(pa,q[2]).normalize();giraOsso(t[n],new T.Quaternion().slerp(pq1.setFromUnitVectors(a,d),k))});
+  for(const D of ['Index','Middle','Ring','Pinky'])for(const n of [1,2,3]){const b=o[l+'Hand'+D+n];if(b)giraOsso(b,pq1.setFromAxisAngle(ei,(l=='Left'?-1:1)*k*[1.25,1.5,1.1][n-1]*PP_DEDO))}}
+const PP_DEDO=1;
 /* balanço da cabeça; a câmera soma isto no fim */
-function balanco(dt){const p=J.primeira&&!CENA.on?1:0,b=(AJUSTE.bal??1)*p,noChao=J.chao&&!voo.on,v=noChao?J.vel:0;
+function balanco(dt){sentirVoo(dt);const p=J.primeira&&!CENA.on?1:0,b=(AJUSTE.bal??1)*p,noChao=J.chao&&!voo.on,v=noChao?J.vel:0;
   PP.anda+=(limite(v/2,0,1)-PP.anda)*(1-Math.exp(-dt*9));PP.corre+=((entra.correr&&v>2.2?1:0)-PP.corre)*(1-Math.exp(-dt*7));PP.passo+=dt*(5.4+v*1.75)*(v>.3?1:0);
   if(!noChao){PP.ar+=dt;PP.vyAnt=Math.min(voo.on?voo.v[1]:J.vy,0)}else{if(!PP.chao&&PP.ar>.16){const f=limite(-PP.vyAnt/9,.15,1.5);PP.vmola-=1.5*f;PP.vchute+=26*f;if(f>.6)tremor=Math.max(tremor,f)}PP.ar=0}PP.chao=noChao;
   [PP.mola,PP.vmola]=mola_(PP.mola,PP.vmola,dt,150,15);[PP.chute,PP.vchute]=mola_(PP.chute,PP.vchute,dt,190,16);[PP.rolo,PP.vrolo]=mola_(PP.rolo,PP.vrolo,dt,150,14);
-  const s=Math.sin(J.yaw*G),c=Math.cos(J.yaw*G),lado=voo.on?(voo.v[0]*c-voo.v[2]*s)/VOO.rapido:(J.vh[0]*c-J.vh[1]*s)/CORRER;PP.incl+=(limite(lado,-1,1)*(voo.on?9:1.7)-PP.incl)*(1-Math.exp(-dt*6));
+  const s=Math.sin(J.yaw*G),c=Math.cos(J.yaw*G),lado=voo.on?(voo.v[0]*c-voo.v[2]*s)/VOO.rapido:(J.vh[0]*c-J.vh[1]*s)/CORRER;PP.incl+=(limite(lado,-1,1)*(voo.on?9:1.7)+limite(PP.vira*.085,-17,17)*PP.cruza-PP.incl)*(1-Math.exp(-dt*6));
   PP.f+=(PP.corre*7-PP.f)*(1-Math.exp(-dt*6));if(!b)return;
   const w=PP.passo,am=PP.anda*(.017+.020*PP.corre),x=Math.sin(w*.5)*am*1.15,y=-Math.abs(Math.sin(w*.5))*am*1.5+am*.7+Math.sin(agora*1.6)*.0035+PP.mola*.55;
+  if(PP.fk>.05){cam.fov+=PP.fk*b;cam.updateProjectionMatrix()}if(voo.on){const q=1-PP.cruza,t=PP.voa;cam.position.y+=Math.sin(agora*1.9)*.035*q*b;cam.rotation.z+=(Math.sin(agora*1.15)*.012*q+(Math.sin(agora*53)+Math.sin(agora*37.7))*.0011*t)*b;cam.rotation.x+=((Math.sin(agora*47)+Math.sin(agora*61.3))*.0011*t+PP.freia*.05)*b}
   cam.updateMatrixWorld();pR.setFromMatrixColumn(cam.matrixWorld,0);cam.position.addScaledVector(pR,x*b);cam.position.y+=y*b;
   cam.rotation.z+=(-PP.incl*G+Math.sin(w*.5)*am*.32+PP.rolo*G)*b;cam.rotation.x+=(PP.chute*G*-.9+Math.sin(w)*am*.16)*b;if(PP.f>.05){cam.fov+=PP.f*b;cam.updateProjectionMatrix()}}
 /* as mãos: descanso, passo, corrida, pulo, voo e o reforço do soco */
@@ -2056,21 +2076,26 @@ function maosPP(dt){if(!J.primeira||CENA.on||!mixer){PP.k=0;return}if(!ossosPP()
   let dy=((J.yaw-PP.yaw)%360+540)%360-180,dp=J.pitch-PP.pitch;PP.yaw=J.yaw;PP.pitch=J.pitch;const kl=1-Math.exp(-dt*11);PP.lx+=(limite(-dy*.010/Math.max(dt*60,.3),-.07,.07)-PP.lx)*kl;PP.ly+=(limite(dp*.010/Math.max(dt*60,.3),-.06,.06)-PP.ly)*kl;
   const livre_=(!golpe||golpe.t>SOCOS[golpe.n].bate+.24)&&!skill&&!sobre.n&&!FALA.on&&!J.caido&&!viraLuz(),baixo=limite((J.pitch-38)/22,0,1);PP.k+=((livre_?1:0)-PP.k)*(1-Math.exp(-dt*(livre_?9:16)));const k=PP.k;
   PP.voa+=((voo.on?limite(Math.hypot(...voo.v)/VOO.rapido*1.5-.35,0,1):0)-PP.voa)*(1-Math.exp(-dt*5));
+  const om=golpe?1:k;if(om>.01){prenderOmbro('Left',om);prenderOmbro('Right',om)}
   if(k>.01){const w=PP.passo*.5,a=PP.anda,r=PP.corre,ar=!voo.on&&!J.chao?1:0,v=PP.voa,v0=voo.on?1:0;PP.pulo=(PP.pulo||0)+((ar?limite(J.vy*.018,-.10,.13):0)-(PP.pulo||0))*(1-Math.exp(-dt*9));
     for(const l of ['Left','Right']){const s=l=='Left'?-1:1,f=Math.sin(w+(s>0?0:Math.PI)),g=Math.cos(w*2);
       let x=.190*s,y=-.165,z=.37;x+=Math.sin(agora*1.3+s)*.004;y+=Math.sin(agora*1.6+s*.6)*.006;
       y+=a*(1-r)*(.010*g+.012*f);z+=a*(1-r)*.022*f; // andar
       x+=r*(-.045*s);y+=r*(.060*f+.020);z+=r*(.085*f-.03); // correr: os braços bombeiam
       y+=PP.pulo+PP.mola*.35;x+=ar*.035*s; // pulo: abre e sobe
-      x+=v0*(1-v)*.07*s;y+=v0*(1-v)*.015;z+=v0*(1-v)*.02; // pairando: braços abertos, jatos para baixo
-      x+=v*(-.085*s);y+=v*.085;z+=v*.16; // voo rápido: braços esticados na frente
+      const cz=v0*PP.cruza*(1-v),fr=v0*PP.freia,ag=voo.on&&voo.fase=='agacha'?1:0,vir=limite(PP.vira/200,-1,1)*v0;
+      x+=v0*(1-v)*.07*s;y+=v0*(1-v)*(.015+Math.sin(agora*1.9+s*.8)*.012);z+=v0*(1-v)*.02; // pairando: braços abertos, jatos para baixo
+      x+=cz*.045*s;y+=cz*.03;z+=cz*.0; // passeio: braços abertos como asas
+      if(s>0){x+=v*(-.11);y+=v*.05;z+=v*.10}else{x+=v*.0;y+=v*.0;z+=v*-.05} // rápido: um punho rasga o ar, o outro fica recolhido
+      y+=v0*limite(voo.v[1]*.006,-.05,.05)-ag*.05;x+=vir*-.035;y+=vir*s*.035; // sobe, desce e abre na curva
+      x+=(.17*s-x)*fr;y+=(-.085-y)*fr;z+=(.43-z)*fr; // freada: palmas na frente
       x+=PP.lx*(1+.1*s);y+=PP.ly-baixo*.02;
       const t=naCam(x,y,z),polo=dirCam(.55*s,-1,-.15);
-      const ded=dirCam(-.30*s*(1-v)-.02*s,.52*(1-r*.4)*(1-v0)+.10*v-.5*v0*(1-v),.86),pal=dirCam(-.86*s*(1-v0)-.2*s*v,-.42-(.6*v0),-.12-.1*v);
-      bracoAte(l,t,k,polo,ded,pal,k)}
+      const ded=dirCam(-.30*s*(1-v)-.02*s,.52*(1-r*.4)*(1-v0)+.10*v-.5*v0*(1-v),.86).lerp(dirCam(-.12*s,1,.12),fr),pal=dirCam(-.86*s*(1-v0)-.2*s*v,-.42-(.6*v0),-.12-.1*v).lerp(dirCam(-.05*s,-.1,1),fr);
+      bracoAte(l,t,k,polo,ded,pal,k);fecharMao(l,k*limite(v*1.3-.2,0,1)*(1-fr)+k*.16*(1-v))}
     brilhoMaos(dt,k)}
   // soco: o punho vai para o meio da mira
-  if(golpe){const g=SOCOS[golpe.n],q=golpe.t-g.bate,es=golpe.n=='Esquerda',kk=limite(q<0?1+q/(es?.2:.34):1-(q-.05)/.26,0,1),e=kk*kk*(3-2*kk);if(e>.01){const l=es?'Left':'Right',s=es?-1:1;bracoAte(l,naCam(.012*s,-.055,.66),e*.96,dirCam(.8*s,-1,-.2));fecharPunhos()}
+  if(golpe){const g=SOCOS[golpe.n],q=golpe.t-g.bate,es=golpe.n=='Esquerda',kk=limite(q<0?1+q/(es?.2:.34):1-(q-.05)/.26,0,1),e=kk*kk*(3-2*kk);if(e>.01){const l=es?'Left':'Right',s=es?-1:1;bracoAte(l,naCam(.012*s,.02,.68),e*.96,dirCam(.8*s,-1,-.2));fecharPunhos()}
     if(golpe.bateu&&PP.gol!==golpe){PP.gol=golpe;PP.vchute-=es?16:30;PP.vrolo+=es?26:-44}}}
 /* o elemento mora nas mãos: um sinal discreto em cada palma */
 let bmT=0;function brilhoMaos(dt,k){if(k<.6)return;bmT-=dt;if(bmT>0)return;bmT=.05;const e=elem(),P=EF.PAL[e],{V,rnd}=EF;for(const l of ['Left','Right']){maos[l].getWorldPosition(p1_);const v0=V(J.vh[0],0,-J.vh[1]);if(voo.on)v0.set(voo.v[0],voo.v[1],-voo.v[2]);
@@ -2079,6 +2104,9 @@ let bmT=0;function brilhoMaos(dt,k){if(k<.6)return;bmT-=dt;if(bmT>0)return;bmT=.
     else if(Math.random()<.55)EF.nova(V().copy(p1_).add(EF.esfera().multiplyScalar(.05)),v0.add(V(rnd()*.08,e=='agua'||e=='terra'||e=='gelo'?-.10:.12,rnd()*.08)),{vida:.55,e0:e=='terra'?.018:.026,e1:.004,c0:P[2],c1:P[1],tipo:e=='gelo'?3:e=='terra'?5:e=='sombra'?1:0,ad:e=='terra'?.1:.7,op:.85})}}
 /* riscos de velocidade e o clarão de quem virou luz */
 function riscosPP(dt){const v=voo.on?Math.hypot(...voo.v):0,f=J.primeira?limite((v-15)/16,0,1):0;if(f>.02&&Math.random()<dt*70*f+.1*f){const d=pV().set(voo.v[0],voo.v[1],-voo.v[2]).normalize(),a=Math.random()*6.283,r=2.6+Math.random()*3.4,q=pV().copy(cam.position).addScaledVector(d,16+Math.random()*10).addScaledVector(pR,Math.cos(a)*r).addScaledVector(pU,Math.sin(a)*r),L=1.6+v*.10;EF.deixar([q,q.clone().addScaledVector(d,-L*.5),q.clone().addScaledVector(d,-L)],.006,.006,elem()=='luz'?EF.PAL.luz:EF.PAL.vento,.22)}
+  // rastro do elemento saindo dos punhos
+  if(J.primeira&&PP.voa>.35&&PP.k>.6){PP.gt-=dt;if(PP.gt<=0){PP.gt=.03;const d=pV().set(voo.v[0],voo.v[1],-voo.v[2]).normalize(),V0=pV().set(voo.v[0],voo.v[1],-voo.v[2]);for(const l of ['Right','Left']){const q=maos[l].getWorldPosition(pV()),n=[];const e1=EF.esfera().multiplyScalar(.045),L=l=='Right'?.42:.2;for(let i=0;i<=4;i++)n.push(q.clone().add(e1).addScaledVector(d,-L*i/4).addScaledVector(pR,(l=='Right'?1:-1)*.05*i/4*i/4));EF.deixar(n,.007,.001,EF.PAL[elem()],.07,V0)}}}
+  const vf=J.primeira?limite((v-13)/17,0,1)*(viraLuz()?.55:1):0;PP.vo=(PP.vo||0)+(vf-(PP.vo||0))*(1-Math.exp(-dt*8));PP.vt=(PP.vt||0)-dt;if(PP.vo>.015){if(PP.vt<=0){PP.vt=.045;$('ventopp').style.transform=`rotate(${Math.random()*360}deg) scale(${1+Math.random()*.2})`}$('ventopp').style.opacity=PP.vo*(.55+PP.fk*.03)}else if(PP.vo0>.015)$('ventopp').style.opacity=0;PP.vo0=PP.vo;
   const z=J.primeira&&viraLuz()?1:0;PP.luz+=(z-PP.luz)*(1-Math.exp(-dt*9));const o=PP.luz<.01?0:PP.luz*(.86+.14*Math.sin(agora*9));if(o!==PP.lo){PP.lo=o;$('luzpp').style.opacity=o}}
 /* ---- mira que responde e seta de onde veio o golpe ---- */
 function marcaAcerto(forte){PP.acerto=forte?.26:.17;const m=$('mira');m.classList.toggle('forte',!!forte);m.classList.remove('acertou');void m.offsetWidth;m.classList.add('acertou')}
@@ -2086,6 +2114,9 @@ function setaDano(dir){if(!J.primeira&&!voo.on)return;const e=document.createEle
 function miraPP(dt){for(let i=PP.setas.length-1;i>=0;i--){const q=PP.setas[i];q.t+=dt;if(q.t>1.1){q.e.remove();PP.setas.splice(i,1);continue}const a=Math.atan2(q.x,q.z)/G-J.yaw;q.e.style.transform=`rotate(${a}deg)`;q.e.style.opacity=Math.min(1,(1.1-q.t)*2)}
   const ab=J.primeira?limite(PP.anda*5+PP.corre*6+(golpe||skill||sobre.n?5:0)+(voo.on?4:0)+(J.chao||voo.on?0:7),0,16):0;PP.ab=(PP.ab||0)+(ab-(PP.ab||0))*(1-Math.exp(-dt*12));const r=Math.round(PP.ab*2)/2;if(r!==PP.abr){PP.abr=r;$('mira').style.setProperty('--a',r+'px')}
   PP.olhaT=(PP.olhaT||0)-dt;if(PP.olhaT<=0){PP.olhaT=.1;let al=false;if(J.primeira&&vivos().length){const F=pV().set(0,0,-1).applyQuaternion(cam.quaternion);for(const d of vivos()){const y=d.y0!==undefined?(d.y0+d.y1)/2:1,v=pV().set(d.p[0],d.p[1]+y,-d.p[2]).sub(cam.position),q=v.length();if(q<40&&v.dot(F)/q>Math.cos(Math.atan2((d.raioC||.45)+.12,q))){al=true;break}}}if(al!==PP.al){PP.al=al;$('mira').classList.toggle('alvo',al)}}}
+
+/* riscos de anime nas bordas: um leque irregular que gira aos pulos */
+{let a=0,g=[];while(a<360){const w=.25+Math.random()*.9,p=1.5+Math.random()*7;g.push(`#fff0 ${a}deg ${a+p}deg`,`#fff ${a+p+w/2}deg`,`#fff0 ${a+p+w}deg`);a+=p+w}$('ventopp').style.background=`conic-gradient(${g.join(',')})`}
 
 /* ---------- controle (Xbox, PlayStation e parecidos) ---------- */
 /* cada botão do controle aperta a tecla equivalente; os menus são percorridos com as setas ou a alavanca */

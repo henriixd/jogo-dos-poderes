@@ -1,13 +1,11 @@
 {
-"v": "0.6.3",
+"v": "0.6.4",
 "casca": 1,
 "notas": [
-"Primeira pessoa nova: suas mãos aparecem sempre, com o brilho do seu elemento",
-"A câmera balança ao andar e correr, sente a queda e treme no soco (dá para regular na pausa)",
-"Voo rápido com braços esticados e riscos de vento",
-"O soco vai certinho para o centro da mira",
-"Mira nova: fica vermelha no inimigo e marca quando você acerta",
-"Seta vermelha mostra de onde veio o golpe"
+"Voo em primeira pessoa refeito: punho na frente, corpo inclina na curva e palmas freiam no ar",
+"Arrancada com anel de energia e riscos de vento nas bordas da tela",
+"Mãos fecham de verdade, com o polegar no lugar",
+"Soco arrumado: o braço não fura mais a manga e chega mais perto da mira"
 ],
 "arquivos": {
 "animacoes.glb": {
@@ -99,8 +97,8 @@
 "t": 1424920
 },
 "index.html": {
-"h": "0164a0901de36f8b8e179ae8efb85aa68bb776a55ce0fc8ad4992b580d09d752",
-"t": 420471
+"h": "d75281e13c6afbcbeceafeb7fa01c17f8eb28b1b28a2a60652bafd76cbb40a39",
+"t": 426249
 },
 "kai.glb": {
 "h": "2e05f3012af1676d99ec8fba142fe01995894862e0847742ae74810acdfd13d8",
