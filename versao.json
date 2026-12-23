@@ -1,11 +1,12 @@
 {
-"v": "0.6.4",
+"v": "0.6.5",
 "casca": 1,
 "notas": [
-"Voo em primeira pessoa refeito: punho na frente, corpo inclina na curva e palmas freiam no ar",
-"Arrancada com anel de energia e riscos de vento nas bordas da tela",
-"Mãos fecham de verdade, com o polegar no lugar",
-"Soco arrumado: o braço não fura mais a manga e chega mais perto da mira"
+"Contorno de anime em tudo: casas, castelo, árvores, pedras e pontes",
+"Braços mais curtos em primeira pessoa, principalmente no voo rápido",
+"Mãos firmes no voo e punhos fechados na corrida",
+"Raio e fogo das mãos mais finos e bonitos de perto",
+"Ajuste novo na pausa: Contorno do cenário"
 ],
 "arquivos": {
 "animacoes.glb": {
@@ -97,8 +98,8 @@
 "t": 1424920
 },
 "index.html": {
-"h": "d75281e13c6afbcbeceafeb7fa01c17f8eb28b1b28a2a60652bafd76cbb40a39",
-"t": 426249
+"h": "3c9087a4a27f617dd7c7b9868fbd2702ec397da4585f48ff604ddf9e4f2b9eb7",
+"t": 434149
 },
 "kai.glb": {
 "h": "2e05f3012af1676d99ec8fba142fe01995894862e0847742ae74810acdfd13d8",
