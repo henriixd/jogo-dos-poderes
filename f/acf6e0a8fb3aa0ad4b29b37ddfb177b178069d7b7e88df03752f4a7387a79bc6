@@ -28,6 +28,7 @@ canvas#tela{position:fixed;inset:0;width:100%;height:100%;display:block}
 #botoes button{width:96px;font-size:16px;height:58px;padding:0;background:#2f2145d0;color:var(--ink);border:2px solid #fff6}
 #botoes button.on{background:var(--sun);color:var(--plum)}
 </style>
+<div id="fps" hidden></div>
 <div id="hud">
   <div id="painel"><div class="foto"><img id="pfoto" alt=""></div><div class="info"><strong id="pnome"></strong><div id="vida" role="img" aria-label="Vida"><u></u><i></i></div><span id="pelem"></span></div></div>
   <div id="objetivo" hidden role="status"><b id="otit"></b><span id="otexto"></span><div id="prog"><i></i></div></div>
@@ -337,19 +338,22 @@ body{font-family:Figtree,system-ui,sans-serif;font-weight:500;color:var(--luz)}
 /* celular: comandos em lista limpa e golpe que brilha quando fica pronto */
 .toque dl.tq{display:block}.toque dl.tq div{display:grid;grid-template-columns:8.2em 1fr;gap:12px;align-items:baseline;padding:5px 0}.toque dl.tq dt{border:0;padding:0;background:none;text-align:left;color:var(--elem);font-size:15px;white-space:nowrap;min-width:0}.toque dl.tq dd{margin:0;font-size:15px}
 @keyframes pronto{0%{box-shadow:0 0 0 0 var(--elem)}100%{box-shadow:0 0 0 16px transparent}}.toque #botoes .pronto{animation:pronto .5s ease-out}
-/* celular: botões quase invisíveis. Só o ícone e um risco fino; acendem no toque */
-.toque #botoes button{background:rgb(10 8 18/calc(var(--ver,.3)*.4))}
-.toque #botoes button::before{padding:1.5px;background:conic-gradient(var(--anel,#fff) calc(var(--r)*360deg),#ffffff24 0);opacity:calc(.2 + var(--ver,.3))}
-.toque #botoes button svg{opacity:calc(.55 + var(--ver,.3)*.6);filter:drop-shadow(0 0 2px #0a0812cc) drop-shadow(0 1px 3px #0a081299);transition:opacity .12s}
-.toque #botoes #besq{background:rgb(10 8 18/calc(var(--ver,.3)*.45))}
-.toque #botoes .esfria svg{opacity:.22}.toque #botoes .esfria::before{opacity:.95;padding:2.5px}
-.toque #botoes button:is(:active,.press){background:color-mix(in srgb,var(--elem) 45%,#0a081200)}.toque #botoes button:is(:active,.press) :is(svg){opacity:1}.toque #botoes button:is(:active,.press)::before{opacity:1}
-.toque #botoes #bcam,.toque #bpau{background:none}.toque #bpau svg{opacity:.8;filter:drop-shadow(0 0 2px #0a0812cc)}
-.toque #alav{background:none;border-color:#ffffff66;opacity:calc(.2 + var(--ver,.3)*.6)}.toque #pino{background:#fffdf699;box-shadow:none}.toque #alav.on{opacity:.8}
-.toque #botoes #bfalar{background:linear-gradient(90deg,#0a081200,#0a0812a6 25% 75%,#0a081200)}
-.toque #botoes :is(#brai,#bbol,#bdup,#bsup)::before{opacity:calc(.5 + var(--ver,.3))}.toque #botoes :is(#brai,#bbol,#bdup,#bsup) svg{opacity:calc(.72 + var(--ver,.3)*.5)}.toque #botoes .esfria svg{opacity:.2}
-.toque #botoes .esfria::after{color:#fff;opacity:1;text-shadow:0 0 4px #0a0812,0 0 8px #0a0812cc}
+/* celular: golpes pequenos e quase invisíveis. A área de toque é maior que o desenho */
+#fps{position:fixed;left:14px;top:12px;z-index:9;font:700 13px Figtree,sans-serif;color:#fff;text-shadow:0 1px 3px #000}
+.toque #botoes button:not(#bfalar){border:5px solid transparent;background:radial-gradient(circle,rgb(10 8 18/calc(.1 + var(--ver,.3)*.3)) 0 40%,rgb(10 8 18/calc(var(--ver,.3)*.2)) 72%) padding-box}
+.toque #botoes button::before{padding:1.2px;background:conic-gradient(var(--anel,#fff) calc(var(--r)*360deg),#ffffff24 0);opacity:calc(.12 + var(--ver,.3)*.7)}
+.toque #botoes button svg{width:56%;height:56%;opacity:calc(.42 + var(--ver,.3)*.6)}
+.toque #botoes .esfria::before{opacity:.8;padding:2px}.toque #botoes .esfria::after{font-size:16px!important;color:#fff;text-shadow:0 0 4px #0a0812,0 0 8px #0a0812cc}
 .toque #botoes :is(#brai,#bbol,#bdup,#bsup).esfria svg{opacity:.1}
+.toque #botoes button:not(#bfalar):is(:active,.press){background:color-mix(in srgb,var(--elem) 40%,#0a081200) padding-box}.toque #botoes button:is(:active,.press) svg,.toque #botoes button:is(:active,.press)::before{opacity:1}
+.toque #botoes #besq{right:18px;bottom:22px;width:82px;height:82px}
+.toque #botoes #brai{right:113px;bottom:60px;width:56px;height:56px}.toque #botoes #bbol{right:83px;bottom:104px;width:56px;height:56px}.toque #botoes #bdup{right:33px;bottom:121px;width:56px;height:56px}.toque #botoes #bsup{right:113px;bottom:144px;width:62px;height:62px}
+.toque #botoes #bvoo{right:111px;bottom:6px;width:58px;height:58px}.toque #botoes #brol{right:169px;bottom:6px;width:52px;height:52px}
+.toque.voando #botoes #bvoo{right:22px;bottom:86px;width:74px;height:74px}.toque.voando #botoes #brol{right:28px;bottom:16px;width:62px;height:62px}
+.toque .calmo #botoes button:not(#bfalar,:active,.press){opacity:.7}.toque #botoes button{transition:opacity .4s,transform .08s}
+.toque #botoes #bcam,.toque #bpau{background:none!important}.toque #bpau svg,.toque #botoes #bcam svg{opacity:.75}
+.toque #alav{background:none;border-width:1.2px;border-color:#ffffff66;opacity:calc(.15 + var(--ver,.3)*.6)}.toque #pino{background:#fffdf699;box-shadow:none}.toque #alav.on{opacity:.7}
+.toque #botoes #bfalar{background:linear-gradient(90deg,#0a081200,#0a0812a6 25% 75%,#0a081200)}
 </style>
 <main id="menu">
   <section id="m-contas">
@@ -358,7 +362,7 @@ body{font-family:Figtree,system-ui,sans-serif;font-weight:500;color:var(--luz)}
     <nav id="lnav" class="vazio"><button id="ltroca" hidden>Trocar de conta</button><button id="ljunto" hidden>Jogar junto</button><button id="lentra" hidden>Continuar</button><button id="jogar" disabled>Carregando…</button><button id="lajuste" hidden>Ajustes</button><button id="lcred" hidden>Créditos</button></nav>
     <div id="f-contas" class="folha_" hidden><h2>Quem vai jogar?</h2><div id="lista" hidden></div><p>Cada conta nasce com um personagem e um elemento sorteados. Eles são seus para sempre.</p><div class="linha" id="fcacoes"><button class="fecha">Voltar</button></div></div>
     <div id="f-ajustes" class="folha_" hidden><h2>Ajustes</h2><div id="fajhost"></div><button class="fecha">Voltar</button></div>
-    <div id="f-cred" class="folha_" hidden><h2>Créditos</h2><p id="cred">Personagem Yong, de Dai Yong Xiang. Outros personagens de VRoid Project e H0541yomi (CC0), pixiv e hinzka. Animações do Mixamo, do Quaternius e do jogo. Vila e natureza de Quaternius. Enfeites do castelo de Kay Lousberg. Vozes geradas por computador (Kokoro). Monstros de Grab3D (CC0, feitos com ajuda de IA). Sons e músicas do OpenGameArt (CC0). Céu de aiboom.ai. Versão 0.8.0.</p><button class="fecha">Voltar</button></div>
+    <div id="f-cred" class="folha_" hidden><h2>Créditos</h2><p id="cred">Personagem Yong, de Dai Yong Xiang. Outros personagens de VRoid Project e H0541yomi (CC0), pixiv e hinzka. Animações do Mixamo, do Quaternius e do jogo. Vila e natureza de Quaternius. Enfeites do castelo de Kay Lousberg. Vozes geradas por computador (Kokoro). Monstros de Grab3D (CC0, feitos com ajuda de IA). Sons e músicas do OpenGameArt (CC0). Céu de aiboom.ai. Versão 0.8.1.</p><button class="fecha">Voltar</button></div>
   </section>
   <section id="m-nova" hidden><div class="caixa_">
     <h1>Quem está despertando?</h1>
@@ -387,6 +391,7 @@ body{font-family:Figtree,system-ui,sans-serif;font-weight:500;color:var(--luz)}
       <div class="regua tq"><label for="rtam">Tamanho dos botões</label><input type="range" id="rtam" min=".8" max="1.3" step=".05"></div>
       <div class="regua tq"><label for="rver">Força dos botões na tela</label><input type="range" id="rver" min="0" max="1" step=".05"></div>
       <label class="marcar tq"><input type="checkbox" id="cvib"> Vibrar ao tocar</label>
+      <label class="marcar tq"><input type="checkbox" id="cfps"> Mostrar quadros por segundo</label>
       <label class="marcar tq"><input type="checkbox" id="cleve"> Gráficos leves, para celular mais fraco</label>
       <label class="marcar soconta"><input type="checkbox" id="diretor"> Modo diretor: libera tudo para testar</label>
       <div id="dopcoes" class="soconta" hidden><div class="regua"><label for="delem">Testar elemento</label><select id="delem"></select></div><div class="regua"><label for="dpers">Testar personagem</label><select id="dpers"></select></div></div>
@@ -419,8 +424,14 @@ const ANDAR=2,CORRER=2.9,ACEL=45,GIRO=720,GRAV=-20,SENS=.1,
 
 /* ---------- cena ---------- */
 /* A lógica usa os eixos da Unity (z para a frente). Só o desenho inverte o z. */
-const ren=new T.WebGLRenderer({canvas:$('tela'),antialias:true});
-ren.shadowMap.enabled=true;ren.shadowMap.type=T.PCFSoftShadowMap;
+const ren=new T.WebGLRenderer({canvas:$('tela'),antialias:!matchMedia('(pointer:coarse)').matches,powerPreference:'high-performance'});
+ren.shadowMap.enabled=true;ren.shadowMap.type=matchMedia('(pointer:coarse)').matches?T.PCFShadowMap:T.PCFSoftShadowMap;
+{ // no celular, borda de sombra com 4 leituras no lugar de 25
+  const k='shadowmap_pars_fragment',a=T.ShaderChunk[k],i=a.indexOf('#if defined( SHADOWMAP_TYPE_PCF )'),f=a.indexOf('#elif defined( SHADOWMAP_TYPE_PCF_SOFT )');
+  T.ShaderChunk[k]=a.slice(0,i)+`#if defined( SHADOWMAP_TYPE_PCF )
+vec2 tx=vec2(1.)/shadowMapSize,sp=shadowCoord.xy*shadowMapSize-.5,fr=fract(sp),bs=(floor(sp)+.5)*tx;
+shadow=mix(mix(texture2DCompare(shadowMap,bs,shadowCoord.z),texture2DCompare(shadowMap,bs+vec2(tx.x,0.),shadowCoord.z),fr.x),mix(texture2DCompare(shadowMap,bs+vec2(0.,tx.y),shadowCoord.z),texture2DCompare(shadowMap,bs+tx,shadowCoord.z),fr.x),fr.y);
+`+a.slice(f)}
 const cena=new T.Scene();cena.fog=new T.Fog(0xc4e6f7,70,390);
 const cam=new T.PerspectiveCamera(65,1,.05,600);cam.rotation.order='YXZ';
 const hemi=new T.HemisphereLight(0xd8f0ff,0x7d9a5a,1.9);cena.add(hemi);let ceuM=null;
@@ -1532,7 +1543,7 @@ function mundoGrande(modelo,castelo){
 let regiao='',mundoT=0;const nomeLugar=()=>regiao?REG[regiao].nome:'Vila Aurora';
 const conhece=r=>r=='vila'||!!conta&&(conta.reinos?.includes(r)||conta.fase>17||conta.diretor);
 function passoMundo(dt){caixasPerto();mundoT-=dt;ceuM.position.set(J.p[0],0,-J.p[2]);if(!horizonte)return;horizonte.position.set(J.p[0],0,-J.p[2]);aguaM.material.map.offset.set(agora*.006,Math.sin(agora*.3)*.02);
-  if(mundoT<0){mundoT=.35;const cx=cam.position.x,cz=-cam.position.z;for(const [o,x,z,d,pt,lg,mt] of celas_){const q=Math.hypot(x-cx,z-cz);o.visible=q<d+45;if(pt){pt.visible=q<(TOQUE?PESO.q[5]:82);lg.visible=!pt.visible;mt.visible=q<105;if(mt.visible)ralear(mt,q,TOQUE?PESO.q[1]:1)}else if(d<=90&&o.visible)ralear(o,q,TOQUE?PESO.q[1]:1)}let r='',b=150;for(const k in REG){const q=Math.hypot(REG[k].p[0]-J.p[0],REG[k].p[1]-J.p[2]);if(q<b){b=q;r=k}}regiao=r;if(r&&b<95&&conta&&!conhece(r)&&!CENA.on){(conta.reinos??=[]).push(r);salvar();conquista(REG[r].nome,'Novo lugar descoberto')}}
+  if(mundoT<0){mundoT=.35;const cx=cam.position.x,cz=-cam.position.z;for(const [o,x,z,d,pt,lg,mt] of celas_){const q=Math.hypot(x-cx,z-cz);o.visible=q<d+45;if(pt){pt.visible=q<(TOQUE?PESO.q[4]:82);lg.visible=!pt.visible;mt.visible=q<105;if(mt.visible)ralear(mt,q,TOQUE?PESO.q[1]:1)}else if(d<=90&&o.visible)ralear(o,q,TOQUE?PESO.q[1]:1)}let r='',b=150;for(const k in REG){const q=Math.hypot(REG[k].p[0]-J.p[0],REG[k].p[1]-J.p[2]);if(q<b){b=q;r=k}}regiao=r;if(r&&b<95&&conta&&!conhece(r)&&!CENA.on){(conta.reinos??=[]).push(r);salvar();conquista(REG[r].nome,'Novo lugar descoberto')}}
   // clima: mistura a luz de onde a pessoa está
   let w=0,R=null;for(const k in REG){const v=suave(235,130,Math.hypot(REG[k].p[0]-J.p[0],REG[k].p[1]-J.p[2]));if(v>w){w=v;R=REG[k].luz}}const mi=(a,b)=>a+(b-a)*w,L=LUZ0;R??=L;LUZ.sol=mi(L.sol,R.sol);LUZ.hemi=mi(L.hemi,R.hemi);for(let i=0;i<3;i++){LUZ.nevoa[i]=mi(L.nevoa[i],R.nevoa[i]);LUZ.ceu[i]=mi(L.ceu[i],R.ceu[i])}escurecer();
   if(w>.4){const p=mA.set(J.p[0]+EF.rnd()*13,J.p[1]+Math.random()*7,-J.p[2]+EF.rnd()*13),c=dt*(LEVE?14:34);if(regiao=='gelo'&&Math.random()<c)EF.floco(p,mB.set(.8+EF.rnd()*.5,-1.1,EF.rnd()*.4),.8+Math.random()*.6,2.6,.9);if(regiao=='cinzas'&&Math.random()<c*.6)EF.nova(p,mB.set(EF.rnd()*.4,.9,EF.rnd()*.4),{vida:2.4,e0:.07,e1:.02,c0:EF.cores.AM,c1:EF.cores.VM,ad:.8,gi:2});if(regiao=='sombria'&&Math.random()<c*.3)EF.nova(p,mB.set(EF.rnd()*.5,EF.rnd()*.2,EF.rnd()*.5),{vida:2.6,e0:.05,e1:.10,c0:[.85,1,.5],c1:[.4,.9,.3],ad:.8});if(regiao=='vale'&&Math.random()<c*.2)EF.nova(p,mB.set(.8,-.5,EF.rnd()*.4),{vida:3,e0:.10,e1:.10,c0:[.5,.8,.25],tipo:1,ad:0,gi:3});if(regiao=='picos'&&Math.random()<c*.22)EF.lamina(p,mB.set(7,.3,2),.8,.8,1.3)}
@@ -2343,7 +2354,7 @@ const CONTORNO=(()=>{const CH=T.ShaderChunk;
         l=max(l,(1.-folha)*smoothstep(1.6,3.2,quina)*.55*smoothstep(1.,2.,z)*(1.-smoothstep(14.,38.,z)));
         l*=1.-smoothstep(120.,320.,z);l*=1.-.8*smoothstep(.93,1.,min(c.r,min(c.g,c.b)));}
       l*=mix(1.,.62*(1.-smoothstep(45.,150.,z)),step(c.a,.87));return l;}
-    void main(){vec4 c=texture2D(cor,u);
+    void main(){vec4 c=texture2D(cor,u);if(forca<.01){gl_FragColor=vec4(c.rgb,1.);return;}
       #if SUAVE==1
       vec2 h=fino,v=(floor(u/fino)+.5)*fino;float l=.4*linha(v)+.15*(linha(v+vec2(h.x,0.))+linha(v-vec2(h.x,0.))+linha(v+vec2(0.,h.y))+linha(v-vec2(0.,h.y)));
       #else
@@ -2357,10 +2368,12 @@ const CONTORNO=(()=>{const CH=T.ShaderChunk;
   /* aparelho que não dá conta: depois de 5 segundos lento, desliga sozinho e avisa; mexer no ajuste liga de novo */
   let antes=0,lerdo=0;function medir(o){if(TOQUE)return;const t=performance.now(),d=t-antes;antes=t;if(d>300||!jogando()||document.body.classList.contains('pausado'))return;lerdo=d>42?lerdo+d:Math.max(0,lerdo-d*2);if(lerdo>5000){lerdo=0;o.pesado=true;aviso('Contorno desligado para o jogo ficar mais liso. Dá para ligar na pausa.')}}
   $('rlin').addEventListener('input',()=>CONTORNO.pesado=false);
-  function desenha(){if(!this.pesado&&(AJUSTE.linha??1))medir(this);if(this.pesado||falhou||!(AJUSTE.linha??1)){ren.render(cena,cam);return}
+  function desenha(){if(!this.pesado&&(AJUSTE.linha??1))medir(this);if(!TOQUE&&(this.pesado||falhou||!(AJUSTE.linha??1))){ren.render(cena,cam);return}
     efeitos();ren.getDrawingBufferSize(tam);if(!rt||rt.width!=tam.x||rt.height!=tam.y){rt?.dispose();rt?.depthTexture.dispose();rt=new T.WebGLRenderTarget(tam.x,tam.y,{samples:TOQUE?0:4,depthTexture:new T.DepthTexture(tam.x,tam.y,T.UnsignedIntType)});rt.isXRRenderTarget=true;rt.texture.colorSpace=T.SRGBColorSpace;rt.texture.internalFormat='RGBA8';rt.texture.generateMipmaps=false}
     ren.setRenderTarget(rt);ren.render(cena,cam);ren.setRenderTarget(null);const w=Math.max(1,Math.round(tam.y/900));const U=q.material.uniforms;U.forca.value=.92*(AJUSTE.linha??1);U.cor.value=rt.texture;U.fun.value=rt.depthTexture;U.px.value.set(w/tam.x,w/tam.y);U.fino.value.set(1/tam.x,1/tam.y);U.pt.value.set(cam.near,cam.far);ren.render(c2,k2)}
-  return{desenha,pesado:false,get rt(){return rt}}})();
+  /* prepara os efeitos na tela de carregar, para não engasgar na primeira vez que cada um aparece */
+  function aquecer(){desenha.call(this);ren.setRenderTarget(rt);ren.compile(cena,cam);ren.setRenderTarget(null)}
+  return{desenha,aquecer,pesado:false,get rt(){return rt}}})();
 
 /* ---------- primeira pessoa: mãos na tela, peso nos passos e nos golpes ---------- */
 const PP={ossos:null,corpo:null,volta:[],k:0,ks:0,passo:0,lx:0,ly:0,yaw:0,pitch:0,incl:0,mola:0,vmola:0,chute:0,vchute:0,rolo:0,vrolo:0,vyAnt:0,chao:true,ar:0,f:0,acerto:0,setas:[],luz:0,anda:0,corre:0,voa:0};
@@ -2544,16 +2557,18 @@ addEventListener('mousemove',e=>{if(PAD.on&&e.isTrusted&&Math.hypot(e.movementX,
 window.voltarAndroid=()=>{if(jogando()){if(FALA.on||CENA.on){avancar();return''}document.body.classList.contains('pausado')?($('m-viagem').hidden?voltar():fecharViagem()):pausar();return''}if(FOLHAS.some(f=>!$(f).hidden)){fecharFolha();return''}if(!$('m-nova').hidden){listar();return''}return'sair'};
 /* ---------- peso: desenha só o que aparece, e no celular se ajusta sozinho ao aparelho ---------- */
 // cada nível: nitidez, quantidade de mato, sombra a cada n quadros, tamanho da sombra, distância das pessoas, árvores inteiras até
-const NIVEIS=[[2,.8,1,2048,85,70],[1.6,.6,2,2048,70,56],[1.3,.48,2,1536,60,46],[1.05,.36,3,1024,50,38],[.85,.25,4,1024,40,30]];
-const PESO={n:0,teto:0,q:NIVEIS[0],mudar(n){PESO.n=n;PESO.q=NIVEIS[n];nitidez=PESO.q[0];sol.shadow.autoUpdate=PESO.q[2]==1;if(sol.shadow.mapSize.x!=PESO.q[3]){sol.shadow.mapSize.setScalar(PESO.q[3]);sol.shadow.map?.dispose();sol.shadow.map=null;sol.shadow.needsUpdate=true}CONTORNO.pesado=n>3;mundoT=0;ajustar();try{localStorage.setItem('jdp_peso',n)}catch{}},
+const NIVEIS=[[1.75,.75,2048,80,66],[1.45,.55,1536,64,52],[1.2,.42,1024,52,42],[1,.3,1024,42,34],[.85,.2,1024,36,28]]; // nitidez, mato, sombra, pessoas até, árvores inteiras até
+const PESO={n:0,teto:0,q:NIVEIS[0],fps:0,mudar(n){PESO.n=n;PESO.q=NIVEIS[n];nitidez=PESO.q[0];if(sol.shadow.mapSize.x!=PESO.q[2]){sol.shadow.mapSize.setScalar(PESO.q[2]);sol.shadow.map?.dispose();sol.shadow.map=null}mundoT=0;ajustar();try{localStorage.setItem('jdp_peso2',n)}catch{}},
   // média dos últimos quadros: abaixo de 38 por segundo desce um nível; com muita folga sobe, mas não volta ao que já travou
-  t:0,c:0,medir(real){if(real>.4)return;PESO.t+=real;PESO.c++;if(PESO.t<1.5)return;const m=PESO.t/PESO.c;PESO.t=PESO.c=0;if(m>.0265&&PESO.n<4){if(++PESO.ruim<2)return;PESO.ruim=0;PESO.teto=Math.max(PESO.teto,PESO.n+1);PESO.bom=0;PESO.mudar(PESO.n+1)}else if(m<.0185&&PESO.n>PESO.teto){if(++PESO.bom>6){PESO.bom=0;PESO.mudar(PESO.n-1)}}else PESO.bom=0;PESO.ruim=0},bom:0,ruim:0};
-let quadroN=0;
-function aliviar(){quadroN++;if(TOQUE&&PESO.q[2]>1&&quadroN%PESO.q[2]==0)sol.shadow.needsUpdate=true;
-  const joga=jogando(),cx=cam.position.x,cz=cam.position.z,L=TOQUE?PESO.q[4]:110,e=cam.matrixWorld.elements,fx=-e[8],fy=-e[9],fz=-e[10];
-  for(const o of CORPOS){if(!o.grupo.visible)continue;const g=o.grupo.position,x=g.x-cx,z=g.z-cz,y=g.y+1-cam.position.y,q=Math.hypot(x,z),chefe=o.gigante;
-    const v=!joga||CENA.on||chefe||q<13||q<L&&x*fx+y*fy+z*fz>q*.2;if(o.corpo.visible!==v)o.corpo.visible=v;if(!v||chefe)continue;
-    const p=!joga||q<(TOQUE?20:38),s=!joga||q<34;if(o.linhaOn!==p){o.linhaOn=p;for(const m of o.linhas)m.visible=p}if(o.sombraOn!==s){o.sombraOn=s;for(const m of o.sombras)m.castShadow=s}}}
+  t:0,c:0,bom:0,ruim:0,medir(real){if(real>.4)return;PESO.t+=real;PESO.c++;if(PESO.t<1.5)return;const m=PESO.t/PESO.c;PESO.fps=Math.round(1/m);PESO.t=PESO.c=0;const f=$('fps');if(f.hidden==!!AJUSTE.fps)f.hidden=!AJUSTE.fps;if(AJUSTE.fps)f.textContent=`${PESO.fps} fps, nível ${PESO.n}`;
+    if(m>.0265&&PESO.n<4){if(++PESO.ruim<2)return;PESO.ruim=0;PESO.teto=Math.max(PESO.teto,PESO.n+1);PESO.bom=0;PESO.mudar(PESO.n+1)}else if(m<.0185&&PESO.n>PESO.teto){if(++PESO.bom>6){PESO.bom=0;PESO.mudar(PESO.n-1)}}else PESO.bom=0;if(m<=.0265)PESO.ruim=0}};
+/* no celular, uma só luz de efeito: a mais forte do momento. Cada luz a mais pesa em todos os pontos da tela, mesmo apagada */
+const LUZES=[];let luzU=null;function juntarLuzes(){if(!TOQUE)return;cena.traverse(o=>{if(o.isPointLight)LUZES.push(o)});for(const l of LUZES)l.parent.remove(l);luzU=new T.PointLight(0xffffff,0,20,1.5);cena.add(luzU);Object.assign(sol.shadow.camera,{left:-24,right:24,top:24,bottom:-24});sol.shadow.camera.updateProjectionMatrix()}
+function aliviar(){if(luzU){let m=null,f=0;for(const l of LUZES)if(l.visible&&l.intensity>0){const k=l.intensity/(1+l.position.distanceToSquared(cam.position)*.004);if(k>f){f=k;m=l}}luzU.intensity=m?m.intensity:0;if(m){luzU.position.copy(m.position);luzU.color.copy(m.color);luzU.distance=m.distance;luzU.decay=m.decay}}
+  const joga=jogando(),cx=cam.position.x,cz=cam.position.z,L=TOQUE?PESO.q[3]:110,e=cam.matrixWorld.elements,fx=-e[8],fy=-e[9],fz=-e[10],pr=joga&&J.primeira&&!CENA.on;
+  for(const o of CORPOS){if(!o.grupo.visible)continue;const g=o.grupo.position,x=g.x-cx,z=g.z-cz,y=g.y+1-cam.position.y,q=Math.hypot(x,z);
+    const v=!joga||CENA.on||q<13||q<L&&x*fx+y*fy+z*fz>q*.2;if(o.corpo.visible!==v)o.corpo.visible=v;if(!v)continue;
+    const p=!joga||q<(TOQUE?20:38),s=!joga||q<(TOQUE?24:34);if(o.linhaOn!==p){o.linhaOn=p;for(const m of o.linhas)m.visible=p}if(o.sombraOn!==s){o.sombraOn=s;for(const m of o.sombras)m.castShadow=s}}}
 /* mato: quanto mais longe, menos moitas; de perto fica cheio */
 const ralear=(g,q,k=1)=>{const f=Math.max(.12,(q<34?1:1-(q-34)/62)*k);for(const i of g.children)if(i.isInstancedMesh){i.userData.todas??=i.count;i.count=Math.max(1,Math.ceil(i.userData.todas*f))}};
 /* tronco para longe: junta os pontos próximos e joga fora o que virou linha */
@@ -2779,10 +2794,10 @@ let vestirConta=null;const hot=window.claude?.hot,iniciar=()=>{
       criarTropa();criarAlvos();criarGato();
       criarGente('lia','lia','Lia',LUGAR.lia,180);criarGente('tome','kai','Tomé',LUGAR.tome,180,{tinta:{Tops:0xb98350,Bottoms:0xb0a090}});criarGente('nina','mika','Nina',LUGAR.nina,180,{tinta:{Tops:0xf2cf6b},escala:.8});criarGente('rei','rei','Auren',[0,-22],180,{escondido:true});criarGente('mal','rei','Malakar',[0,-22],180,{escondido:true,escala:1.1,tinta:TINTA_MAL});
       criarGente('iris','vitoria','Íris',LUGAR.iris,180,{tinta:{Hair:0xd8f0ff,Tops:0xb8dcf8,Bottoms:0xa8c8f0,EyeIris:0x6fd0ff}});criarGente('dario','haru','Dário',LUGAR.dario,180,{tinta:{Hair:0xc03a20,Tops:0x7a2a20,Bottoms:0x5a4a48,AccessoryNeck:0xe0a030}});criarGente('marina','mika','Marina',LUGAR.marina,180,{tinta:{Tops:0x3a86c0,Hair:0x9ad8e0}});criarGente('ivy','shibu','Ivy',LUGAR.ivy,180,{tinta:{Hair:0x7aa04a,Tops:0x8ab06a,Bottoms:0x6a7a4a}});criarGente('otto','haru','Otto',LUGAR.otto,180,{tinta:{Hair:0xe8e8e8,Tops:0xc09a60,Bottoms:0xd0c0a0,AccessoryNeck:0x3a7a4a}});criarGente('zefiro','rei','Zéfiro',LUGAR.zefiro,180,{tinta:{Hair:0xf4f8ff,Tops:0xd0dcf0,Bottoms:0xc0c8d8,Capa_00:0x8aa4d0,Capa_01:0xe0ecff,Ouro:0xd8dce8}});fotografarGente();
-      const u=contas[contas.length-1];if(u)await vestirConta(u);for(const c of contas)if(!c.foto){conta=c;await vestirConta(c);fotografarConta();conta=null}if(u)await vestirConta(u);listar();$('jogar').focus();ren.compile(cena,cam);requestAnimationFrame(laco);baixarFeras()})
+      const u=contas[contas.length-1];if(u)await vestirConta(u);for(const c of contas)if(!c.foto){conta=c;await vestirConta(c);fotografarConta();conta=null}if(u)await vestirConta(u);listar();$('jogar').focus();CONTORNO.aquecer();requestAnimationFrame(laco);baixarFeras()})
     .catch(e=>{console.error(e);$('jogar').textContent='O jogo não carregou. Recarregue a página'})};
 hot?.ready?hot.ready(iniciar):iniciar();
-for(const [i,k] of [['cvib','vib'],['cleve','leve']]){$(i).checked=!!AJUSTE[k];$(i).onchange=()=>{AJUSTE[k]=$(i).checked?1:0;try{localStorage.setItem('jdp_som',JSON.stringify(AJUSTE))}catch{}if(k=='leve')aviso('Vale a partir da próxima vez que você abrir o jogo.')}}
+for(const [i,k] of [['cvib','vib'],['cfps','fps'],['cleve','leve']]){$(i).checked=!!AJUSTE[k];$(i).onchange=()=>{AJUSTE[k]=$(i).checked?1:0;try{localStorage.setItem('jdp_som',JSON.stringify(AJUSTE))}catch{}if(k=='leve')aviso('Vale a partir da próxima vez que você abrir o jogo.')}}
 /* ---------- celular: alavanca que nasce no dedo, golpes em leque e vibração ---------- */
 const vibraT=n=>{if(TOQUE&&AJUSTE.vib)try{navigator.vibrate?.(n)}catch{}};
 {const SOCO='<path d="M5.500 9.500V7.300a1.900 1.900 0 0 1 3.500-1 1.900 1.900 0 0 1 3.400-.3 1.900 1.900 0 0 1 3.400.6 1.900 1.900 0 0 1 3.200 1.500v6.200c0 4-2.600 6.700-6.700 6.700-3 0-4.700-1.200-6-3.300l-2.600-4.200c-1-1.700 1-3.200 2.400-1.900z"/><path fill="none" stroke="#0a0812" stroke-width="1.200" stroke-linecap="round" d="M9 7v4M12.400 6.500V11M15.800 7.200V11M6 13.500c2 .3 4-.200 6-.2"/>';
@@ -2800,9 +2815,9 @@ const vibraT=n=>{if(TOQUE&&AJUSTE.vib)try{navigator.vibrate?.(n)}catch{}};
  // toque: soco rápido. Segurar: soco forte e continua batendo
  let sT=0,k=0;const para=()=>{clearInterval(sT);sT=0};$('besq').addEventListener('pointerdown',e=>{try{$('besq').setPointerCapture(e.pointerId)}catch{}para();k=0;sT=setInterval(()=>{if(!jogando()||document.body.classList.contains('pausado')){para();return}socarJa(k++%3==0?'Cruzado':'Esquerda')},300)});for(const n of ['pointerup','pointercancel'])$('besq').addEventListener(n,para)}
 let voavaT=null;function passoCelular(){if(!TOQUE)return;if(voavaT!==voo.on){voavaT=voo.on;document.body.classList.toggle('voando',voo.on);$('brol').innerHTML=svg(voo.on?'descer':'rolar');$('brol').setAttribute('aria-label',voo.on?'Descer':'Esquiva')}
-  BT.forEach((b,i)=>{const r=recargaMax[i]>0?limite(1-recarga[i]/recargaMax[i],0,1):1,q=Math.round(r*60);if(b._q!==q){b._q=q;b.style.setProperty('--r',r);if(q>=60&&b._foi){b.classList.remove('pronto');void b.offsetWidth;b.classList.add('pronto')}b._foi=q<60}})}
+  BT.forEach((b,i)=>{const r=recargaMax[i]>0?limite(1-recarga[i]/recargaMax[i],0,1):1,q=Math.round(r*24);if(b._q!==q){b._q=q;b.style.setProperty('--r',r);if(q>=24&&b._foi){b.classList.remove('pronto');void b.offsetWidth;b.classList.add('pronto')}b._foi=q<24}})}
 if(TOQUE)for(const k of ['tam','ver'])document.documentElement.style.setProperty('--'+k,AJUSTE[k]);
 
-if(TOQUE)PESO.mudar(LEVE?3:(()=>{try{const n=localStorage.getItem('jdp_peso');return n===null?1:Math.min(3,Math.max(0,n-1))}catch{return 1}})());window.jogo={PESO,CORPOS,INIMIGOS,derrubar:()=>cair(),juntoFim:n=>{fila.push({n,nome:'Bia'});const e=REDE.papel;REDE.papel='host';REDE.pronto=true;try{passoJuntos(.01)}finally{REDE.papel=e;REDE.pronto=false}},ganharRespeito,respeitoDe,AJUSTE_:AJUSTE,ren,cena,J,REG,girar:(x,y)=>olhar(x,y,1),porCoisas,REDE,OUTROS,passoRede,criarSala,entrarSala,sairSala,abrirSala,PAD,passoControle,PRESOS,PAPO_PRESO,no,naArena,irPara,viajar,PORTAIS,altura,CHEFES,FERAS,LISTA_CHEFES,FEITOS,LUZ,abrirViagem,TIPOS,TODOS,ALVOS,COISAS,CELAS,DO,TABELA,ELEM,chefinho,soltarCapangas,FINAL2:()=>FINAL2(),festao,AJUSTE,prenderNoSalao,passo,desenhar,camera,tecla,cam,socar,animar,golpe:()=>golpe,FX,EF,SOM,MALAKAR:()=>malakar,esquivar,legenda,FINAL:()=>FINAL(),COMECO:()=>COMECO(),papo,RONDA,trevas,ondas,chaveVoz,VOZES,FOTOS,skill:()=>skill,voo,apertarVoo,soltarVoo,telhado,bonecos,sobre,gente,MIS,MISSOES,FALA,CENA,contas,usarGolpe,largarGolpe,recarga,tropa,capitao:()=>capitao,conta:()=>conta,entrarNaConta,novaConta,sairDaConta,elemento:e=>{conta.elem=e;hudGolpes()},vestirConta:c=>vestirConta(c),caixas,supremo:()=>supremo,aneis,gato:()=>gato,mata:()=>{for(const d of vivos())if(!d.treino)d.ferir(99)}};
+juntarLuzes();if(TOQUE)PESO.mudar((()=>{let n=2;try{n=+(localStorage.getItem('jdp_peso2')??2)}catch{}return Math.min(4,Math.max(LEVE?3:0,n))})());window.jogo={PESO,CORPOS,INIMIGOS,derrubar:()=>cair(),juntoFim:n=>{fila.push({n,nome:'Bia'});const e=REDE.papel;REDE.papel='host';REDE.pronto=true;try{passoJuntos(.01)}finally{REDE.papel=e;REDE.pronto=false}},ganharRespeito,respeitoDe,AJUSTE_:AJUSTE,ren,cena,J,REG,girar:(x,y)=>olhar(x,y,1),porCoisas,REDE,OUTROS,passoRede,criarSala,entrarSala,sairSala,abrirSala,PAD,passoControle,PRESOS,PAPO_PRESO,no,naArena,irPara,viajar,PORTAIS,altura,CHEFES,FERAS,LISTA_CHEFES,FEITOS,LUZ,abrirViagem,TIPOS,TODOS,ALVOS,COISAS,CELAS,DO,TABELA,ELEM,chefinho,soltarCapangas,FINAL2:()=>FINAL2(),festao,AJUSTE,prenderNoSalao,passo,desenhar,camera,tecla,cam,socar,animar,golpe:()=>golpe,FX,EF,SOM,MALAKAR:()=>malakar,esquivar,legenda,FINAL:()=>FINAL(),COMECO:()=>COMECO(),papo,RONDA,trevas,ondas,chaveVoz,VOZES,FOTOS,skill:()=>skill,voo,apertarVoo,soltarVoo,telhado,bonecos,sobre,gente,MIS,MISSOES,FALA,CENA,contas,usarGolpe,largarGolpe,recarga,tropa,capitao:()=>capitao,conta:()=>conta,entrarNaConta,novaConta,sairDaConta,elemento:e=>{conta.elem=e;hudGolpes()},vestirConta:c=>vestirConta(c),caixas,supremo:()=>supremo,aneis,gato:()=>gato,mata:()=>{for(const d of vivos())if(!d.treino)d.ferir(99)}};
 }
 </script></body></html>
