@@ -1,12 +1,10 @@
 {
-"v": "0.6.5",
+"v": "0.6.6",
 "casca": 1,
 "notas": [
-"Contorno de anime em tudo: casas, castelo, árvores, pedras e pontes",
-"Braços mais curtos em primeira pessoa, principalmente no voo rápido",
-"Mãos firmes no voo e punhos fechados na corrida",
-"Raio e fogo das mãos mais finos e bonitos de perto",
-"Ajuste novo na pausa: Contorno do cenário"
+"Mãos na corrida arrumadas: punho fechado de verdade",
+"Mãos ao andar mais soltas, sem o pulso torcido",
+"Sumiram os risquinhos e pontinhos na pele"
 ],
 "arquivos": {
 "animacoes.glb": {
@@ -98,8 +96,8 @@
 "t": 1424920
 },
 "index.html": {
-"h": "3c9087a4a27f617dd7c7b9868fbd2702ec397da4585f48ff604ddf9e4f2b9eb7",
-"t": 434149
+"h": "135593ca477dfc73888c59b986d09a2a5b63080435560f160bc791752ce2bf43",
+"t": 434553
 },
 "kai.glb": {
 "h": "2e05f3012af1676d99ec8fba142fe01995894862e0847742ae74810acdfd13d8",

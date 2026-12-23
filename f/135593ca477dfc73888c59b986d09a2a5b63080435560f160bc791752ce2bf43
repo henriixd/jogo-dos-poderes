@@ -187,7 +187,7 @@ select{font:800 16px Nunito,sans-serif;min-height:42px;border:0;border-radius:10
     <p>Cada conta nasce com um personagem e um elemento sorteados. Eles são seus para sempre.</p>
     <div id="lista" hidden></div>
     <button id="jogar" disabled>Carregando…</button>
-    <p id="cred">Personagem Yong, de Dai Yong Xiang. Outros personagens de VRoid Project e H0541yomi (CC0), pixiv e hinzka. Animações do Mixamo, do Quaternius e do jogo. Vila e natureza de Quaternius. Enfeites do castelo de Kay Lousberg. Vozes geradas por computador (Kokoro). Monstros de Grab3D (CC0, feitos com ajuda de IA). Sons e músicas do OpenGameArt (CC0). Céu de aiboom.ai. Versão 0.6.5.</p>
+    <p id="cred">Personagem Yong, de Dai Yong Xiang. Outros personagens de VRoid Project e H0541yomi (CC0), pixiv e hinzka. Animações do Mixamo, do Quaternius e do jogo. Vila e natureza de Quaternius. Enfeites do castelo de Kay Lousberg. Vozes geradas por computador (Kokoro). Monstros de Grab3D (CC0, feitos com ajuda de IA). Sons e músicas do OpenGameArt (CC0). Céu de aiboom.ai. Versão 0.6.6.</p>
   </section>
   <section id="m-nova" hidden>
     <h1>Quem está despertando?</h1>
@@ -2042,7 +2042,7 @@ const CONTORNO=(()=>{const CH=T.ShaderChunk;
         l=smoothstep(.012,.03,m)*mix(smoothstep(.05,.16,longe),smoothstep(1.2,2.6,longe),folha);
         // quina: dobra na mesma peça, linha mais leve
         float quina=max(max(abs(2.*i-a-b),abs(2.*i-e-f)),0.)*z/max(px.y*2.,1e-5);
-        l=max(l,(1.-folha)*smoothstep(1.6,3.2,quina)*.55*(1.-smoothstep(14.,38.,z)));
+        l=max(l,(1.-folha)*smoothstep(1.6,3.2,quina)*.55*smoothstep(1.,2.,z)*(1.-smoothstep(14.,38.,z)));
         l*=1.-smoothstep(120.,320.,z);l*=1.-.8*smoothstep(.93,1.,min(c.r,min(c.g,c.b)));}
       l*=mix(1.,.62*(1.-smoothstep(45.,150.,z)),step(c.a,.87));return l;}
     void main(){vec4 c=texture2D(cor,u);
@@ -2078,8 +2078,9 @@ function prenderOmbro(l,k){const A=PP.ossos[l+'Arm'],s=l=='Left'?-1:1,w=A.getWor
 function bracoAte(l,alvo,k,polo,dedos,palma,km=k){const o=PP.ossos,A=o[l+'Arm'],B=o[l+'ForeArm'],H=o[l+'Hand'];const s=A.getWorldPosition(p1_),e=B.getWorldPosition(p2_),h=H.getWorldPosition(p3_),l1=e.distanceTo(s),l2=h.distanceTo(e);
   const t=p4_.copy(h).lerp(alvo,k),d=t.clone().sub(s),L=Math.min(d.length(),(l1+l2)*.985),u=d.normalize(),a=(l1*l1+L*L-l2*l2)/(2*L),alt=Math.sqrt(Math.max(0,l1*l1-a*a)),po=e.clone().sub(s);po.addScaledVector(u,-po.dot(u)).normalize();const pn=polo.clone().addScaledVector(u,-polo.dot(u)).normalize();po.lerp(pn,k).normalize();
   const E=s.clone().addScaledVector(u,a).addScaledVector(po,alt),F=s.clone().addScaledVector(u,L);giraOsso(A,pq1.setFromUnitVectors(e.clone().sub(s).normalize(),E.clone().sub(s).normalize()));B.getWorldPosition(p2_);H.getWorldPosition(p3_);giraOsso(B,pq1.setFromUnitVectors(p3_.sub(p2_).normalize(),F.sub(p2_).normalize()));
-  if(!dedos||km<.01)return;const m=o[l+'HandMiddle1'],i=o[l+'HandIndex1'],pk=o[l+'HandPinky1'];if(!m||!i||!pk)return;H.getWorldPosition(p1_);const y=m.getWorldPosition(p5_).sub(p1_).normalize(),x=i.getWorldPosition(p2_).sub(pk.getWorldPosition(p3_));if(l=='Left')x.negate();const z=x.clone().cross(y).normalize();x.copy(y).cross(z).normalize();pm1.makeBasis(x,y,z);const q0=new T.Quaternion().setFromRotationMatrix(pm1);
-  const Y=dedos.clone().normalize(),Z=palma.clone().addScaledVector(Y,-palma.dot(Y)).normalize(),X=Y.clone().cross(Z);pm1.makeBasis(X,Y,Z);const q1=new T.Quaternion().setFromRotationMatrix(pm1).multiply(q0.invert());giraOsso(H,new T.Quaternion().slerp(q1,km))}
+  if(!dedos||km<.01)return;const m=o[l+'HandMiddle1'],i=o[l+'HandIndex1'],pk=o[l+'HandPinky1'];if(!m||!i||!pk)return;const falta=()=>{H.getWorldPosition(p1_);const y=m.getWorldPosition(p5_).sub(p1_).normalize(),x=i.getWorldPosition(p2_).sub(pk.getWorldPosition(p3_));if(l=='Left')x.negate();const z=x.clone().cross(y).normalize();x.copy(y).cross(z).normalize();pm1.makeBasis(x,y,z);const q0=new T.Quaternion().setFromRotationMatrix(pm1);
+  const Y=dedos.clone().normalize(),Z=palma.clone().addScaledVector(Y,-palma.dot(Y)).normalize(),X=Y.clone().cross(Z);pm1.makeBasis(X,Y,Z);return new T.Quaternion().setFromRotationMatrix(pm1).multiply(q0.invert());};
+  let q1=falta();const ex=H.getWorldPosition(pV()).sub(B.getWorldPosition(pV())).normalize();let an=2*Math.atan2(q1.x*ex.x+q1.y*ex.y+q1.z*ex.z,q1.w);if(an>Math.PI)an-=2*Math.PI;if(an<-Math.PI)an+=2*Math.PI;giraOsso(B,pq1.setFromAxisAngle(ex,an*.6*km));q1=falta();giraOsso(H,new T.Quaternion().slerp(q1,km))}
 const mola_=(x,v,dt,f=170,a=17)=>{v+=(-x*f-v*a)*dt;return[x+v*dt,v]};
 /* ponto e direção no espaço da câmera: direita, cima, frente */
 const naCam=(x,y,z,o=pV())=>o.copy(pE).addScaledVector(pR,x).addScaledVector(pU,y).addScaledVector(pF,z),dirCam=(x,y,z)=>pV().addScaledVector(pR,x).addScaledVector(pU,y).addScaledVector(pF,z);
@@ -2095,7 +2096,7 @@ function sentirVoo(dt){const on=voo.on,v=on?Math.hypot(...voo.v):0,ac=dt>0?(v-PP
 function fecharMao(l,k){if(k<.03)return;const o=PP.ossos,i=o[l+'HandIndex1'],p=o[l+'HandPinky1'],m=o[l+'HandMiddle1'],H=o[l+'Hand'];if(!i||!p)return;const ei=i.getWorldPosition(pV()).sub(p.getWorldPosition(pV())).normalize();
   // o polegar dobra por cima dos outros dedos
   const fr=m.getWorldPosition(pV()).sub(H.getWorldPosition(pV())).normalize(),pa=pV().crossVectors(ei,fr).multiplyScalar(l=='Left'?-1:1),t=[1,2,3,4].map(n=>o[l+'HandThumb'+n]);
-  [[.75,.15,.6],[.6,-.45,.65],[.2,-.95,.3]].forEach((q,n)=>{if(!t[n])return;const a=t[n+1]?t[n+1].getWorldPosition(pV()).sub(t[n].getWorldPosition(pV())).normalize():null;if(!a)return;const d=pV().addScaledVector(fr,q[0]).addScaledVector(ei,q[1]).addScaledVector(pa,q[2]).normalize();giraOsso(t[n],new T.Quaternion().slerp(pq1.setFromUnitVectors(a,d),k))});
+  [[.85,-.05,.42],[.5,-.75,.42],[.1,-1,.15]].forEach((q,n)=>{if(!t[n])return;const a=t[n+1]?t[n+1].getWorldPosition(pV()).sub(t[n].getWorldPosition(pV())).normalize():n?t[n].getWorldPosition(pV()).sub(t[n-1].getWorldPosition(pV())).normalize():null;if(!a)return;const d=pV().addScaledVector(fr,q[0]).addScaledVector(ei,q[1]).addScaledVector(pa,q[2]).normalize();giraOsso(t[n],new T.Quaternion().slerp(pq1.setFromUnitVectors(a,d),k))});
   for(const D of ['Index','Middle','Ring','Pinky'])for(const n of [1,2,3]){const b=o[l+'Hand'+D+n];if(b)giraOsso(b,pq1.setFromAxisAngle(ei,(l=='Left'?-1:1)*k*[1.42,1.6,1.05][n-1]*PP_DEDO))}}
 const PP_DEDO=1;
 /* estica os dedos na direção da mão, com uma curvinha natural: tira a mão mole que a animação deixa */
@@ -2125,7 +2126,7 @@ function maosPP(dt){if(!J.primeira||CENA.on||!mixer){PP.k=0;return}if(!ossosPP()
     for(const l of ['Left','Right']){const s=l=='Left'?-1:1,f=Math.sin(w+(s>0?0:Math.PI)),g=Math.cos(w*2);
       let x=.190*s,y=-.165,z=.37;x+=Math.sin(agora*1.3+s)*.004;y+=Math.sin(agora*1.6+s*.6)*.006;
       y+=a*(1-r)*(.010*g+.012*f);z+=a*(1-r)*.022*f; // andar
-      x+=r*(-.045*s);y+=r*(.060*f+.020);z+=r*(.085*f-.03); // correr: os braços bombeiam
+      x+=r*(-.045*s);y+=r*(.040*f+.030);z+=r*(.060*f-.005); // correr: os braços bombeiam
       y+=PP.pulo+PP.mola*.35;x+=ar*.035*s; // pulo: abre e sobe
       const cz=v0*PP.cruza*(1-v),fr=v0*PP.freia,ag=voo.on&&voo.fase=='agacha'?1:0,vir=limite(PP.vira/200,-1,1)*v0;
       x+=v0*(1-v)*.07*s;y+=v0*(1-v)*(.015+Math.sin(agora*1.9+s*.8)*.012);z+=v0*(1-v)*.02; // pairando: braços abertos, jatos para baixo
@@ -2136,8 +2137,8 @@ function maosPP(dt){if(!J.primeira||CENA.on||!mixer){PP.k=0;return}if(!ossosPP()
       if(v0){const T=Math.tan(cam.fov*G/2)/.839,q=1-fr*.75;y-=(.085-.045*v*(s>0?.75:1.1))*q;x=x*(1+(T-1)*.7);y*=1+(T-1)*.9}else{y-=.035;} // braço curto
       x+=PP.lx*(1+.1*s);y+=PP.ly-baixo*.02;
       const t=naCam(x,y,z),polo=dirCam(.55*s,-1,-.15);
-      const pc=limite(r*2.2,0,1)*(1-v0);const ded=dirCam(-.30*s*(1-v)-.02*s,.52*(1-r*.4)*(1-v0)+.10*v+.30*v0*(1-v),.86).lerp(dirCam(-.12*s,1,.12),fr).lerp(dirCam(-.10*s,.12,.95),pc),pal=dirCam(-.86*s*(1-v0)-.2*s*v,-.42-(.6*v0),-.12-.1*v).lerp(dirCam(-.05*s,-.1,1),fr).lerp(dirCam(-.42*s,-.9,-.05),pc);
-      bracoAte(l,t,k,polo,ded,pal,k);const pf=limite(v*1.3-.2,0,1)*(1-fr);firmarMao(l,k*(1-Math.max(pf,pc)),v0?.07+.05*(1-fr):.17,v0?.13+.1*fr:.05);fecharMao(l,k*Math.max(pf,pc))}
+      const pc=limite(r*2.2,0,1)*(1-v0);const ded=dirCam(-.30*s*(1-v)-.02*s,.34*(1-r*.4)*(1-v0)+.10*v+.30*v0*(1-v),.86).lerp(dirCam(-.12*s,1,.12),fr).lerp(dirCam(-.10*s,.12,.95),pc),pal=dirCam(-.62*s*(1-v0)-.2*s*v,-.72-(.3*v0),-.12-.1*v).lerp(dirCam(-.05*s,-.1,1),fr).lerp(dirCam(-.42*s,-.9,-.05),pc);
+      bracoAte(l,t,k,polo,ded,pal,k);const pf=limite(v*1.3-.2,0,1)*(1-fr);firmarMao(l,k,(v0?.07+.05*(1-fr):.27)*(1-Math.max(pf,pc)),(v0?.13+.1*fr:.10)*(1-Math.max(pf,pc)));fecharMao(l,k*Math.max(pf,pc))}
     brilhoMaos(dt,k)}
   // soco: o punho vai para o meio da mira
   if(golpe){const g=SOCOS[golpe.n],q=golpe.t-g.bate,es=golpe.n=='Esquerda',kk=limite(q<0?1+q/(es?.2:.34):1-(q-.05)/.26,0,1),e=kk*kk*(3-2*kk);if(e>.01){const l=es?'Left':'Right',s=es?-1:1;bracoAte(l,naCam(.012*s,.02,.68),e*.96,dirCam(.8*s,-1,-.2));fecharPunhos()}
