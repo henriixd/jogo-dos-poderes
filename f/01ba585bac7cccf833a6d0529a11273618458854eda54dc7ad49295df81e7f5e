@@ -187,7 +187,7 @@ select{font:800 16px Nunito,sans-serif;min-height:42px;border:0;border-radius:10
     <p>Cada conta nasce com um personagem e um elemento sorteados. Eles são seus para sempre.</p>
     <div id="lista" hidden></div>
     <button id="jogar" disabled>Carregando…</button>
-    <p id="cred">Personagem Yong, de Dai Yong Xiang. Outros personagens de VRoid Project e H0541yomi (CC0), pixiv e hinzka. Animações do Mixamo, do Quaternius e do jogo. Vila e natureza de Quaternius. Enfeites do castelo de Kay Lousberg. Vozes geradas por computador (Kokoro). Monstros de Grab3D (CC0, feitos com ajuda de IA). Sons e músicas do OpenGameArt (CC0). Céu de aiboom.ai. Versão 0.6.7.</p>
+    <p id="cred">Personagem Yong, de Dai Yong Xiang. Outros personagens de VRoid Project e H0541yomi (CC0), pixiv e hinzka. Animações do Mixamo, do Quaternius e do jogo. Vila e natureza de Quaternius. Enfeites do castelo de Kay Lousberg. Vozes geradas por computador (Kokoro). Monstros de Grab3D (CC0, feitos com ajuda de IA). Sons e músicas do OpenGameArt (CC0). Céu de aiboom.ai. Versão 0.6.8.</p>
   </section>
   <section id="m-nova" hidden>
     <h1>Quem está despertando?</h1>
@@ -411,11 +411,11 @@ function telhado(x,z,y){let m=altura(x,z)||-50;for(const [n,cx,cz] of CASAS){con
 function andarVoo(dt){
   agora+=dt;voo.pousa=Math.max(0,voo.pousa-dt);
   voo.queda=!voo.on&&!J.chao&&J.vy<-3.5?voo.queda+dt:0;if(voo.on)J.pulou=false;if(!voo.on&&!J.chao)J.puloT=(J.puloT||0)+dt;if(!voo.on&&(J.caindo||J.pulou&&J.puloT>.1)&&J.chao&&!voo.pousa){const alto=voo.queda>.75;voo.salto=true;voo.pousa=alto?.55:J.pedindo>.1?.2:.4;if(alto)trava=Math.max(trava,.25);J.pulou=false}J.caindo=voo.queda>.12;const noAr=!voo.on&&!J.chao&&(J.pulou||J.caindo);if(noAr)voo.pousa=0;if(voo.on||noAr)voo.salto=noAr;if(J.chao&&!J.pulou)J.puloT=0;
-  const s=Math.sin(J.yaw*G),c=Math.cos(J.yaw*G),frente=voo.on?voo.v[0]*s+voo.v[2]*c:0,lado=voo.on?voo.v[0]*c-voo.v[2]*s:0,k=1-Math.exp(-dt*5),ar=voo.on;
+  const s=Math.sin(J.yaw*G),c=Math.cos(J.yaw*G),frente=voo.on?(voo.v[0]*s+voo.v[2]*c)*Math.cos(J.pitch*G)-voo.v[1]*Math.sin(J.pitch*G):0,lado=voo.on?voo.v[0]*c-voo.v[2]*s:0,k=1-Math.exp(-dt*5),ar=voo.on;
   const pl=limite((frente-3)/7,0,1);voo.plano+=(pl-voo.plano)*k;
   // corpo deita conforme a velocidade e segue a mira no mergulho e na subida
-  voo.incl+=((voo.on?limite(frente*(frente>12?2:4.6)+(frente>12?31:0),-24,72)+limite(J.pitch,-60,60)*pl*.9:0)-voo.incl)*k;voo.rola+=((voo.on?limite(lado*2.6,-38,38):0)-voo.rola)*k;
-  inclina.rotation.set(-voo.incl*G,0,-voo.rola*G);
+  voo.incl+=((voo.on?limite(frente*(frente>12?2:4.6)+(frente>12?31:0),-24,72)+J.pitch*pl:0)-voo.incl)*(1-Math.exp(-dt*(5+4*pl)));voo.rola+=((voo.on?limite(lado*2.6,-38,38):0)-voo.rola)*k;
+  inclina.rotation.set(-voo.incl*G,0,-voo.rola*G);rolarCorpo();
   const alvo=voo.pousa>0?(voo.salto?'Cair':'Pousar'):noAr?(J.pulou&&J.puloT<.62?'Pulo':'NoAr'):voo.on&&voo.fase=='agacha'||voo.on&&voo.t<.5&&acao.Decolar.t0?'Decolar':ar?(voo.plano>.5?'Planar':'Voar'):'';
   voo.peso+=((alvo?1:0)-voo.peso)*(1-Math.exp(-dt*(alvo=='Decolar'||alvo=='Pulo'?22:10)));if(voo.peso<.004)voo.peso=0;
   let soma=0;for(const n in voo.w){const q=alvo=='Voar'||alvo=='Planar'?(n=='Planar'?voo.plano:n=='Voar'?1-voo.plano:0):n==alvo?1:0;if(alvo)voo.w[n]+=(q-voo.w[n])*(1-Math.exp(-dt*14));soma+=voo.w[n]}
@@ -472,7 +472,7 @@ function animar(dt){if(!mixer)return;
 heroi.updateMatrixWorld(true);fecharPunhos();
   // a câmera da 1ª pessoa acompanha a cabeça, com o balanço amortecido
   heroi.worldToLocal(cabeca.getWorldPosition(pv));const k=1-Math.exp(-dt*11);
-  const vo=voo.peso;olho[0]+=(limite(pv.x,-.2-vo*.5,.2+vo*.5)-olho[0])*k;olho[1]+=(pv.y+GARGANTA-olho[1])*k;olho[2]+=(limite(-pv.z+.08+.09*voo.plano,0,.3+vo*.8)-olho[2])*k}
+  const vo=voo.peso;olho[0]+=(limite(pv.x,-.2-vo*.5,.2+vo*.5)-olho[0])*k;olho[1]+=(pv.y+GARGANTA-olho[1])*k;olho[2]+=(limite(-pv.z+.08+.09*voo.plano,-1.1*vo*limite(-3*Math.cos(J.pitch*G),0,1),.3+vo*.8)-olho[2])*k}
 
 /* ---------- jogador ---------- */
 /* começo: na rua da vila, olhando para o leste */
@@ -522,7 +522,7 @@ function camera(dt){
     const alvo=livre(o,d,n);J.dist=alvo<J.dist?alvo:Math.min(alvo,J.dist+8*dt);q=o.map((v,i)=>v+d[i]*J.dist)}
   aberto+=(voo.peso*(voo.on?1:0)*(8*limite(Math.hypot(...voo.v)/VOO.cruzeiro,0,1)+(J.primeira?17:14)*limite((Math.hypot(...voo.v)-VOO.cruzeiro)/(VOO.rapido-VOO.cruzeiro),0,1))-aberto)*(1-Math.exp(-dt*5));
   const abre=(J.primeira?80:65)+aberto+9*recuo;recuo*=Math.exp(-dt*7);if(Math.abs(cam.fov-abre)>.01){cam.fov=abre;cam.updateProjectionMatrix()}
-  cam.position.set(q[0],q[1],-q[2]);const tr=tremor*.006;tremor*=Math.exp(-dt*6);cam.rotation.set(-J.pitch*G+(Math.random()-.5)*tr,-J.yaw*G+(Math.random()-.5)*tr,0)}
+  cam.position.set(q[0],q[1],-q[2]);const tr=tremor*.006;tremor*=Math.exp(-dt*6);cam.rotation.set(-J.pitch*G+(Math.random()-.5)*tr,-J.yaw*G+(Math.random()-.5)*tr,J.rolo*G)}
 function trocar(){J.primeira=!J.primeira;aplicarVisual()}
 
 /* ---------- skill 3: bola de energia ---------- */
@@ -1359,7 +1359,7 @@ function passoMundo(dt){caixasPerto();mundoT-=dt;ceuM.position.set(J.p[0],0,-J.p
 const portalPerto=()=>{for(const r in PORTAIS)if(Math.hypot(J.p[0]-PORTAIS[r].p[0],J.p[2]-PORTAIS[r].p[2])<3&&J.p[1]<2)return r;return''};
 function abrirViagem(){const aqui=portalPerto(),l=$('destinos');largarTudo();l.innerHTML='';for(const r of ['vila',...Object.keys(REG)]){const b=document.createElement('button'),n=r=='vila'?'Vila Aurora':REG[r].nome,ok=conhece(r)&&r!=aqui;b.textContent=conhece(r)?n+(r==aqui?' (aqui)':''):'Ainda não descoberto';b.disabled=!ok;b.onclick=()=>{fecharViagem();viajar(r)};l.append(b)}document.body.classList.add('pausado');mostrar('m-viagem');document.exitPointerLock?.()}
 function fecharViagem(){document.body.classList.remove('pausado');mostrar();document.activeElement?.blur();travar()}
-function irPara(x,z,yaw){DESL.x=DESL.y=DESL.k=0;J.p=[x,altura(x,z)+.1,z];J.vh=[0,0];J.vy=0;J.empurrao=null;voo.on=false;if(yaw!==undefined)J.yaw=J.corpo=yaw;mundoT=0;ultCx=[1e9,0];caixasPerto()}
+function irPara(x,z,yaw){desvirar();J.rolo=0;J.pitch=limite(J.pitch,-85,85);DESL.x=DESL.y=DESL.k=0;J.p=[x,altura(x,z)+.1,z];J.vh=[0,0];J.vy=0;J.empurrao=null;voo.on=false;if(yaw!==undefined)J.yaw=J.corpo=yaw;mundoT=0;ultCx=[1e9,0];caixasPerto()}
 function viajar(r){const p=PORTAIS[r].p;MIS.pausa=true;SOM.toca('portal');$('preto').style.transition='opacity .35s';$('preto').style.opacity=1;EF.depois(.45,()=>{irPara(p[0],p[2]-2.4,180);if(gente.tome?.segue)gente.tome.aparecer(p[0]+1.4,p[2]-2.6,180),gente.tome.segue=true;$('preto').style.opacity=0;conquista(r=='vila'?'Vila Aurora':REG[r].nome,'Você atravessou o portal','portal');EF.depois(.5,()=>{$('preto').style.transition='';MIS.pausa=false})})}
 /* bichos soltos no caminho, para a viagem não ser vazia */
 const BICHOS={gelo:['yeti','dentes'],cinzas:['lobisomem','zumbi'],mar:['bandido','ninja'],sombria:['zumbi','lobisomem','zumbi'],vale:['raptor','raptor'],picos:['dentes','bandido'],'':['bandido','capanga','ninja']};let bichoT=20;
@@ -2087,7 +2087,7 @@ const naCam=(x,y,z,o=pV())=>o.copy(pE).addScaledVector(pR,x).addScaledVector(pU,
 /* o voo por dentro: decolagem, curva, freada e a arrancada que rasga o ar */
 Object.assign(PP,{vira:0,vyaw:null,vel:0,freia:0,fk:0,cruza:0,estourou:false,subiu:false,gt:0,nt:0,punhoD:0,punhoE:0});
 function sentirVoo(dt){const on=voo.on,v=on?Math.hypot(...voo.v):0,ac=dt>0?(v-PP.vel)/dt:0;PP.vel=v;let d=PP.vyaw===null?0:((J.yaw-PP.vyaw)%360+540)%360-180;PP.vyaw=J.yaw;
-  PP.vira+=((on?limite(d/Math.max(dt,.004),-260,260):0)-PP.vira)*(1-Math.exp(-dt*5));PP.freia+=((on&&ac<-9&&v>3?1:0)-PP.freia)*(1-Math.exp(-dt*(ac<-9?12:4)));PP.cruza+=((on?limite(v/9,0,1):0)-PP.cruza)*(1-Math.exp(-dt*5));PP.fk*=Math.exp(-dt*3.4);
+  PP.vira+=((on?limite(d/Math.max(dt,.004),-260,260)*Math.cos(J.pitch*G):0)-PP.vira)*(1-Math.exp(-dt*5));PP.freia+=((on&&ac<-9&&v>3&&entra.y<.3?1:0)-PP.freia)*(1-Math.exp(-dt*(ac<-9&&entra.y<.3?12:4)));PP.cruza+=((on?limite(v/9,0,1):0)-PP.cruza)*(1-Math.exp(-dt*5));PP.fk*=Math.exp(-dt*3.4);
   if(!J.primeira||CENA.on){PP.subiu=on;PP.estourou=v>24;return}
   if(on&&voo.fase=='voa'&&!PP.subiu){PP.subiu=true;PP.vmola-=1.1;PP.vchute-=34;PP.fk=9}if(!on)PP.subiu=false;
   if(v>25&&!PP.estourou){PP.estourou=true;PP.fk=9;PP.vchute-=26;tremor=Math.max(tremor,1.1);SOM.toca('vento');SOM.toca('estouro',.35);const n=pV().set(voo.v[0],voo.v[1],-voo.v[2]).normalize(),a=pV().crossVectors(n,Math.abs(n.y)>.9?pV().set(1,0,0):pV().set(0,1,0)).normalize(),b=pV().crossVectors(n,a),P=EF.PAL[elem()];for(const [R,z,w] of [[1.5,5,.05],[2.3,9,.07],[3.2,14,.09]]){const l=[];for(let i=0;i<=40;i++){const t=i/40*6.2832;l.push(pV().copy(cam.position).addScaledVector(n,z).addScaledVector(a,Math.cos(t)*R).addScaledVector(b,Math.sin(t)*R))}EF.deixar(l,w,w,P,.5)}}
@@ -2173,11 +2173,31 @@ let jpT=0;function jatoPP(dt,e){const {V,PAL}=EF,pal=PAL[e],liga=(voo.fase=='aga
   EF.clarear(q.addScaledVector(pf,.6),(2+3*f)*liga,({fogo:0xff8a3a,vento:0x9fffe0,terra:0xffb060,sombra:0xa050ff})[e]||0x8fd8ff)}
 
 /* voo rápido: a câmera ganha embalo. O giro entra aos poucos e continua deslizando depois que o mouse, o dedo ou o controle para */
-const DESL={x:0,y:0,k:0};
-function girarVista(x,y){const g=DESL.k;DESL.x+=x*g;DESL.y+=y*g;J.yaw+=x*(1-g);J.pitch=limite(J.pitch+y*(1-g),-85,85)}
-function deslizar(dt){const trava_=FALA.on||CENA.on||J.caido;if(trava_){DESL.x=DESL.y=DESL.k=0;return}
-  const alvo=voo.on&&entra.correr?limite((Math.hypot(...voo.v)-10)/12,0,1):0;DESL.k+=(alvo-DESL.k)*(1-Math.exp(-dt*(alvo>DESL.k?5:9)));if(DESL.k<.004)DESL.k=0;
-  if(!DESL.x&&!DESL.y)return;const f=1-Math.exp(-dt*(16-12.6*DESL.k)),x=DESL.x*f,y=DESL.y*f;DESL.x-=x;DESL.y-=y;J.yaw+=x;J.pitch=limite(J.pitch+y,-85,85);if(Math.abs(DESL.x)+Math.abs(DESL.y)<.01)DESL.x=DESL.y=0}
+const DESL={x:0,y:0,k:0,solto:0,vel:0};J.rolo=0;
+const volta=a=>((a%360)+540)%360-180,EL=new T.Euler(0,0,0,'YXZ'),qg=new T.Quaternion(),qh=new T.Quaternion(),eX=new T.Vector3(1,0,0),eY=new T.Vector3(0,1,0),eZ=new T.Vector3(0,0,1);
+/* 360 de verdade: no ar o olhar não tem teto nem chão. J.pitch passa de 90 e o mundo fica de ponta-cabeça; J.rolo é o giro de lado */
+const livre360=()=>voo.on&&voo.fase!='agacha'&&!FALA.on&&!CENA.on;
+function girarJa(x,y){if(!livre360()){J.yaw+=x;if(Math.cos(J.pitch*G)>0)J.pitch=limite(volta(J.pitch)+y,-85,85);return}
+  const dev=DESL.vel<5&&Math.cos(J.pitch*G)>0;if(dev){J.yaw+=x;J.pitch=limite(volta(J.pitch)+y,-88,88);return}
+  // perto da vertical o mouse gira em volta de quem voa; no resto, em volta do mundo
+  const cp=Math.cos(J.pitch*G),u=limite((.72-Math.abs(cp))/.5,0,1),w=Math.max(u*u*(3-2*u),limite(Math.abs(J.rolo)/50,0,1));J.yaw+=x*(1-w)*(cp<0?-1:1);
+  if(w<.002&&Math.abs(J.rolo)<.05){J.pitch+=y;return}
+  EL.set(-J.pitch*G,-J.yaw*G,J.rolo*G);qg.setFromEuler(EL).multiply(qh.setFromAxisAngle(eY,-x*w*G)).multiply(qh.setFromAxisAngle(eX,-y*G));EL.setFromQuaternion(qg);
+  const perto=(a,b)=>b+volta(a-b),op=[[-EL.x/G,-EL.y/G,EL.z/G],[180+EL.x/G,-EL.y/G+180,EL.z/G+180]].map(([p,y_,r])=>[perto(p,J.pitch),perto(y_,J.yaw),perto(r,J.rolo)]),c=o=>Math.abs(o[0]-J.pitch)+Math.abs(o[2]-J.rolo)+.3*Math.abs(o[1]-J.yaw),m=c(op[0])<=c(op[1])?op[0]:op[1];[J.pitch,J.yaw,J.rolo]=m}
+/* de ponta-cabeça vira de pé com meia-volta: mesmo olhar, outro jeito de escrever, e o rolo se desfaz sozinho */
+function desvirar(){J.pitch=volta(J.pitch);if(Math.cos(J.pitch*G)<0){J.yaw+=180;J.corpo+=180;J.pitch=volta(180-J.pitch);voo.incl=volta(180-voo.incl);J.rolo=volta(J.rolo+180);PP.vyaw=null;PP.yaw=J.yaw}}
+function girarVista(x,y){const g=DESL.k;DESL.x+=x*g;DESL.y+=y*g;girarJa(x*(1-g),y*(1-g))}
+function deslizar(dt){DESL.vel=voo.on?Math.hypot(...voo.v):0;const p0=J.pitch,virado=Math.cos(J.pitch*G)<0;
+  // parou no ar ou saiu do voo de cabeça para baixo: desvira
+  DESL.solto=virado&&(DESL.vel<5||!livre360())?DESL.solto+dt:0;if(DESL.solto>(livre360()?.55:0))desvirar();
+  if(!livre360()){J.pitch=volta(J.pitch);if(Math.abs(J.pitch)>85)J.pitch+=(Math.sign(J.pitch)*84.9-J.pitch)*(1-Math.exp(-dt*12))}
+  if(J.rolo){const m=Math.abs(J.rolo),n=Math.max(m*Math.exp(-dt*(!livre360()||DESL.vel<5||Math.abs(J.rolo)>150?5.5:Math.abs(Math.cos(J.pitch*G))*2.6)),m-330*dt);J.rolo=Math.sign(J.rolo)*n;if(Math.abs(J.rolo)<.05)J.rolo=0}
+  if(J.pitch>200||J.pitch<-200){const d=J.pitch>0?-360:360;J.pitch+=d;voo.incl+=d;PP.pitch+=d}
+  if(FALA.on||CENA.on||J.caido){DESL.x=DESL.y=DESL.k=0;return}
+  const alvo=voo.on&&entra.correr?limite((DESL.vel-10)/12,0,1):0;DESL.k+=(alvo-DESL.k)*(1-Math.exp(-dt*(alvo>DESL.k?5:9)));if(DESL.k<.004)DESL.k=0;
+  if(!DESL.x&&!DESL.y)return;const f=1-Math.exp(-dt*(16-12.6*DESL.k)),x=DESL.x*f,y=DESL.y*f;DESL.x-=x;DESL.y-=y;girarJa(x,y);if(Math.abs(DESL.x)+Math.abs(DESL.y)<.01)DESL.x=DESL.y=0}
+/* o corpo acompanha o rolo em volta da linha do olhar */
+function rolarCorpo(){if(!J.rolo)return;qg.setFromAxisAngle(eX,-J.pitch*G).multiply(qh.setFromAxisAngle(eZ,J.rolo*G)).multiply(qh.setFromAxisAngle(eX,J.pitch*G));inclina.quaternion.premultiply(qg)}
 
 /* ---------- controle (Xbox, PlayStation e parecidos) ---------- */
 /* cada botão do controle aperta a tecla equivalente; os menus são percorridos com as setas ou a alavanca */
@@ -2319,7 +2339,7 @@ function passoRede(dt){if(!emSala()||!conta)return;REDE.t-=dt;if(REDE.t<=0&&REDE
   for(const o of OUTROS.values()){const s=o.s,L=Math.hypot(o.alvo[0]-o.p[0],o.alvo[1]-o.p[1],o.alvo[2]-o.p[2]);for(let i=0;i<3;i++)o.p[i]=L>14?o.alvo[i]:o.p[i]+(o.alvo[i]-o.p[i])*k;o.giro+=(((num(s.c)-o.giro)%360+540)%360-180)*k;const d=o.d,cd=d.caixa,vivo=!o.novo&&!s.x;d.fora=!(REDE.duelo&&vivo&&!s.l);
     Object.assign(cd,d.fora?{a:[0,-9,0],b:[0,-8,0]}:{a:[o.p[0]-.3,o.p[1],o.p[2]-.3],b:[o.p[0]+.3,o.p[1]+1.65,o.p[2]+.3]});const c=V(o.p[0],o.p[1]+1,-o.p[2]),lz=!!s.l&&!o.novo,dist=c.distanceTo(cam.position);
     if(o.b){o.b.grupo.visible=!o.novo&&!lz&&dist<220;for(const n in o.b.ac){const a=o.b.ac[n],q=o.an[n];a.w+=((q?q[0]:0)-a.w)*(1-Math.exp(-dt*16));if(!q&&a.w<.01)a.w=0;a.x.setEffectiveWeight(a.w);if(q){const v=q[1]-a.x.time;a.x.time=Math.abs(v)>.3?q[1]:a.x.time+dt*(1+v*4);a.x.time=limite(a.x.time,0,a.dur-.01);q[1]+=dt}}
-      if(o.b.grupo.visible){const v=Array.isArray(s.v)?s.v:[0,0,0];o.pi.rotation.x+=(-num(v[0])*G-o.pi.rotation.x)*k;o.pi.rotation.z+=(-num(v[1])*G-o.pi.rotation.z)*k;o.b.por(o.p,o.giro);o.b.mx.update(dt);o.b.grupo.updateMatrixWorld(true);
+      if(o.b.grupo.visible){const v=Array.isArray(s.v)?s.v:[0,0,0];{const w=2*Math.PI,q=-num(v[0])*G-o.pi.rotation.x;o.pi.rotation.x=(o.pi.rotation.x+(q-w*Math.round(q/w))*k)%w}o.pi.rotation.z+=(-num(v[1])*G-o.pi.rotation.z)*k;o.b.por(o.p,o.giro);o.b.mx.update(dt);o.b.grupo.updateMatrixWorld(true);
         if(s.v&&o.me&&dist<90){vD.set(0,-1,0).transformDirection(o.pi.matrixWorld);for(const h of [o.me,o.md]){h.getWorldPosition(vA);EF.risco(EF.espiral(vA,vD,1+num(v[2]),.03,.18,1.3,agora*14,12),.05,.01,PAL[PALE[o.c.elem]],.9)}}}}
     o.brilho.forEach((q,i)=>{q.visible=lz;q.position.copy(c);q.scale.setScalar([1.5,3.4,8.5][i]*(1+.08*Math.sin(agora*17)))});if(lz){o.rastro.unshift(c.clone());if(o.rastro.length>24)o.rastro.length=24;if(o.rastro.length>2)EF.risco(o.rastro,.34,.01,PAL.luz,.95,false)}else o.rastro.length=0;
     if(!lz&&s.e&1)for(let i=0;i<2;i++)EF.risco(EF.roda3(c,1.36,agora*2,i,28),.012,.012,PAL.luz,.8,false);if(!lz&&s.e&2)for(let i=0;i<2;i++)EF.risco(EF.roda3(c,.75,agora*2.4,i,20),.05,.05,PAL.terra,.8,false);

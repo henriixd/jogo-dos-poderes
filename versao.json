@@ -1,8 +1,10 @@
 {
-"v": "0.6.7",
+"v": "0.6.8",
 "casca": 1,
 "notas": [
-"Voo rápido mais gostoso: a câmera ganha embalo e desliza nas curvas"
+"Voo em 360 graus: faça looping e voe de cabeça para baixo",
+"Olhe para cima voando e continue puxando: o mundo vira de ponta-cabeça",
+"Parou no ar ou pousou de cabeça para baixo? O personagem desvira sozinho"
 ],
 "arquivos": {
 "animacoes.glb": {
@@ -94,8 +96,8 @@
 "t": 1424920
 },
 "index.html": {
-"h": "351d92f062ef516ca3927c866e2f3ef58ab3195736c9c5ba34e3b9cab8486a71",
-"t": 435345
+"h": "01ba585bac7cccf833a6d0529a11273618458854eda54dc7ad49295df81e7f5e",
+"t": 438208
 },
 "kai.glb": {
 "h": "2e05f3012af1676d99ec8fba142fe01995894862e0847742ae74810acdfd13d8",
