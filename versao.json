@@ -1,12 +1,8 @@
 {
-"v": "0.7.0",
+"v": "0.7.1",
 "casca": 1,
 "notas": [
-"Visual novo: HUD quase invisível, que recua sozinha quando não há perigo",
-"Lobby novo com o seu personagem na frente do castelo",
-"Pausa organizada em Missões, Golpes e Ajustes",
-"A recarga dos golpes agora é desenhada na borda de cada losango",
-"Troque de conta e jogue junto direto do lobby"
+"Jogar junto agora tem um caminho reserva para quando cada um está em uma rede diferente"
 ],
 "arquivos": {
 "animacoes.glb": {
@@ -98,8 +94,8 @@
 "t": 1424920
 },
 "index.html": {
-"h": "a042cea3917b912883b24e861c1489d32d6dfd4a2bc4ae2c0fd7d9d582dab3cf",
-"t": 464695
+"h": "e5d7c6e59a72ef64442439caeb0eda16315b60efac112a9b8b335721cfd792ff",
+"t": 469984
 },
 "kai.glb": {
 "h": "2e05f3012af1676d99ec8fba142fe01995894862e0847742ae74810acdfd13d8",

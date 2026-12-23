@@ -313,7 +313,7 @@ body{font-family:Figtree,system-ui,sans-serif;font-weight:500;color:var(--luz)}
     <nav id="lnav" class="vazio"><button id="ltroca" hidden>Trocar de conta</button><button id="ljunto" hidden>Jogar junto</button><button id="lentra" hidden>Continuar</button><button id="jogar" disabled>Carregando…</button><button id="lajuste" hidden>Ajustes</button><button id="lcred" hidden>Créditos</button></nav>
     <div id="f-contas" class="folha_" hidden><h2>Quem vai jogar?</h2><div id="lista" hidden></div><p>Cada conta nasce com um personagem e um elemento sorteados. Eles são seus para sempre.</p><div class="linha" id="fcacoes"><button class="fecha">Voltar</button></div></div>
     <div id="f-ajustes" class="folha_" hidden><h2>Ajustes</h2><div id="fajhost"></div><button class="fecha">Voltar</button></div>
-    <div id="f-cred" class="folha_" hidden><h2>Créditos</h2><p id="cred">Personagem Yong, de Dai Yong Xiang. Outros personagens de VRoid Project e H0541yomi (CC0), pixiv e hinzka. Animações do Mixamo, do Quaternius e do jogo. Vila e natureza de Quaternius. Enfeites do castelo de Kay Lousberg. Vozes geradas por computador (Kokoro). Monstros de Grab3D (CC0, feitos com ajuda de IA). Sons e músicas do OpenGameArt (CC0). Céu de aiboom.ai. Versão 0.7.0.</p><button class="fecha">Voltar</button></div>
+    <div id="f-cred" class="folha_" hidden><h2>Créditos</h2><p id="cred">Personagem Yong, de Dai Yong Xiang. Outros personagens de VRoid Project e H0541yomi (CC0), pixiv e hinzka. Animações do Mixamo, do Quaternius e do jogo. Vila e natureza de Quaternius. Enfeites do castelo de Kay Lousberg. Vozes geradas por computador (Kokoro). Monstros de Grab3D (CC0, feitos com ajuda de IA). Sons e músicas do OpenGameArt (CC0). Céu de aiboom.ai. Versão 0.7.1.</p><button class="fecha">Voltar</button></div>
   </section>
   <section id="m-nova" hidden><div class="caixa_">
     <h1>Quem está despertando?</h1>
@@ -2410,7 +2410,7 @@ function passoToque(real){if(!LEVE)return;
 /* ---------- jogar junto: sala com código, até 4 pessoas ---------- */
 /* Quem cria a sala é o anfitrião; os outros se ligam a ele, e ele repassa. Cada um manda onde está, a pose e os golpes.
    As missões e os inimigos são de cada um. No duelo, um jogador vira alvo do outro. */
-const PROTO=1,LETRAS='BCDFGHJKLMNPQRSTVWXZ',REDE={papel:'',cod:'',eu:'',peer:null,con:new Map(),host:null,duelo:false,t:0,ping:0},OUTROS=new Map(),MAXJ=4;
+const PROTO=1,LETRAS='BCDFGHJKLMNPQRSTVWXZ',REDE={papel:'',cod:'',eu:'',peer:null,vez:0,tentando:0,fechos:[],con:new Map(),host:null,duelo:false,t:0,ping:0},OUTROS=new Map(),MAXJ=4;
 const emSala=()=>!!REDE.papel,num=(v,d=0,m=1e4)=>typeof v=='number'&&isFinite(v)?limite(v,-m,m):d,ar3=v=>Array.isArray(v)?[num(v[0]),num(v[1]),num(v[2])]:[0,0,0],r2=v=>Math.round(v*100)/100;
 const caixaNomes=document.createElement('div');caixaNomes.id='nomes';$('hud').prepend(caixaNomes);
 const meuCartao=()=>({nome:conta.nome,pers:conta.diretor&&conta.teste?.pers||conta.pers,elem:elem()});
@@ -2420,21 +2420,63 @@ const manda=(c,m)=>{try{if(c?.open)c.send(m)}catch(e){console.warn('rede',e)}},p
 /* evento meu: o anfitrião espalha, o visitante manda para o anfitrião */
 const evento=m=>{if(!emSala())return;m.de=REDE.eu;REDE.papel=='host'?paraTodos(m):manda(REDE.host,m)};
 function erroSala(t){$('serro').textContent=t;$('sespera').hidden=true;$('screar').disabled=$('sentrar').disabled=false}
-const FALHAS={'peer-unavailable':'Não achei essa sala. Confira o código e se quem criou ainda está com ela aberta.',network:'Sem conexão com a internet.','server-error':'O serviço das salas não respondeu. Tente de novo daqui a pouco.','socket-error':'Não consegui chegar ao serviço das salas. Veja a internet.','socket-closed':'A conexão caiu.','browser-incompatible':'Este aparelho não aceita jogar junto.','webrtc':'Os dois aparelhos não conseguiram se ligar. Tentem na mesma rede Wi-Fi.'};
+const FALHAS={'peer-unavailable':'Não achei essa sala. Confira o código e se quem criou ainda está com ela aberta.',network:'Sem conexão com a internet.','server-error':'O serviço das salas não respondeu. Tente de novo daqui a pouco.','socket-error':'Não consegui chegar ao serviço das salas. Veja a internet.','socket-closed':'A conexão caiu.','browser-incompatible':'Este aparelho não aceita jogar junto.','webrtc':'Os dois aparelhos não conseguiram se ligar. Tentem de novo.'};
 function abrirSala(){$('serro').textContent='';desenharSala();mostrar('m-sala')}
 function desenharSala(){const d=emSala()&&REDE.pronto;$('sfora').hidden=d;$('sdentro').hidden=!d;if(!d)return;$('scodigo').textContent=REDE.cod;$('sduelo').checked=REDE.duelo;$('sduelo').disabled=REDE.papel!='host';$('sduelot').textContent=REDE.papel=='host'?'Duelo: um pode acertar o outro':'Duelo (só quem criou a sala liga)';
   const l=$('sjog');l.innerHTML='';const linha=(c,o)=>{const e=document.createElement('div'),n=document.createElement('strong'),s=document.createElement('span');n.textContent=c.nome+(o?'':' (você)');s.textContent=`${ELEM[c.elem].nome}, ${PERS[c.pers].nome}`;n.style.color=ELEM[c.elem].cor;e.append(n,s);if(o){const b=document.createElement('button');b.className='quieto';b.textContent='Ir até';b.onclick=()=>{irAte(o);voltar()};e.append(b)}l.append(e)};linha(meuCartao());for(const o of OUTROS.values())linha(o.c,o)}
 function irAte(o){SOM.toca('portal');irPara(o.alvo[0]+1.4,o.alvo[2]-1.4,45);if(o.alvo[1]>altura(o.alvo[0],o.alvo[2])+6)aviso(`${o.c.nome} está voando aí em cima!`);EF.portal([J.p[0],J.p[1],J.p[2]+.1],45,1.4,1.3)}
+/* ---- caminho reserva: quando a ligação direta não passa (redes diferentes), os dados vão por um servidor público de recados (MQTT) ---- */
+const SERVIDORES=()=>window.REDE_RESERVA||['wss://broker.emqx.io:8084/mqtt','wss://broker.hivemq.com:8884/mqtt'];
+function recados(url,ouvir,testamento,chegou){return new Promise((ok,no)=>{const E=new TextEncoder(),D=new TextDecoder(),txt=s=>{const b=E.encode(s);return[b.length>>8,b.length&255,...b]};
+  const ws=new WebSocket(url,'mqtt');ws.binaryType='arraybuffer';let resto=new Uint8Array(0),ping=0,pronto=false;
+  const pac=(tipo,corpo)=>{if(ws.readyState!==1)return;const cab=[tipo];let n=corpo.length;do{let d=n%128;n=n/128|0;cab.push(n?d|128:d)}while(n);const p=new Uint8Array(cab.length+corpo.length);p.set(cab);p.set(corpo,cab.length);ws.send(p)};
+  const api={manda(t,o){pac(0x30,[...txt(t),...E.encode(JSON.stringify(o))])},fecha(){api.aoCair=null;pac(0xe0,[]);ws.close()},aoCair:null};
+  const prazo=setTimeout(()=>{ws.close();no({type:'socket-error'})},6000);
+  ws.onopen=()=>pac(0x10,[...txt('MQTT'),4,testamento?6:2,0,45,...txt('jdp'+Math.random().toString(36).slice(2,12)),...(testamento?[...txt(testamento[0]),...txt(JSON.stringify(testamento[1]))]:[])]);
+  ws.onmessage=ev=>{const n=new Uint8Array(ev.data),j=new Uint8Array(resto.length+n.length);j.set(resto);j.set(n,resto.length);resto=j;
+    for(;;){let i=1,tam=0,m=1,d;do{if(i>=resto.length)return;d=resto[i++];tam+=(d&127)*m;m*=128}while(d&128&&i<5);if(tam>65536){ws.close();return}if(resto.length<i+tam)return;const tipo=resto[0]>>4,c=resto.subarray(i,i+tam);resto=resto.slice(i+tam);
+      if(tipo==2){if(c[1]){ws.close();return}pac(0x82,[0,1,...ouvir.flatMap(t=>[...txt(t),0])])}
+      else if(tipo==9&&!pronto){pronto=true;clearTimeout(prazo);ping=setInterval(()=>pac(0xc0,[]),20000);ok(api)}
+      else if(tipo==3){const l=c[0]<<8|c[1];try{chegou(D.decode(c.subarray(2,2+l)),JSON.parse(D.decode(c.subarray(2+l))))}catch(e){console.warn('recado',e)}}}};
+  ws.onclose=()=>{clearTimeout(prazo);clearInterval(ping);if(pronto)api.aoCair?.();else no({type:'socket-error'})}})}
+/* uma ligação pelo servidor, com a mesma cara de uma ligação direta */
+function ligacao(peer,enviar){const f={};const c={peer,open:true,on(e,g){f[e]=g},avisa(e,v){f[e]?.(v)},send(m){enviar({m})},close(){if(!c.open)return;c.open=false;enviar({fim:1});f.close?.()},fechou(){if(!c.open)return;c.open=false;f.close?.()}};return c}
+/* anfitrião: fica ouvindo nos servidores, enquanto a sala existir */
+async function ouvirReserva(cod,vez){const base='jdp1r/'+cod+'/';let abertos=0;
+  await Promise.all(SERVIDORES().map(async function abre(url){const cons=new Map();try{let s;s=await recados(url,[base+'h'],[base+'x',{fim:1}],(_,r)=>{if(REDE.vez!==vez||typeof r?.de!='string'||!/^r-[a-z0-9]{4,16}$/.test(r.de))return;let c=cons.get(r.de);
+        if(r.fim){cons.delete(r.de);c?.fechou();return}
+        if(!c||!c.open){if(r.m?.t!='oi')return;c=ligacao(r.de,o=>s.manda(base+r.de,o));cons.set(r.de,c);chegou(c)}c.avisa('data',r.m)});
+      if(REDE.vez!==vez){s.fecha();return}abertos++;REDE.fechos.push(()=>{for(const c of cons.values())c.close();s.fecha()});
+      s.aoCair=()=>setTimeout(()=>{if(REDE.vez===vez)abre(url)},3000)}catch(e){console.warn('reserva',url)}}));
+  return abertos}
+/* visita: tenta um servidor por vez até o anfitrião responder */
+async function entrarReserva(cod,vez){if(REDE.vez!==vez||REDE.tentando===vez||REDE.pronto)return;REDE.tentando=vez;
+  const velho=REDE.peer;REDE.peer=null;REDE.host=null;try{velho?.destroy()}catch{}
+  const base='jdp1r/'+cod+'/';let chegouNoServidor=false;
+  for(const url of SERVIDORES()){if(REDE.vez!==vez)return;const eu='r-'+Math.random().toString(36).slice(2,10);let s,c;
+    try{s=await recados(url,[base+eu,base+'x'],[base+'h',{de:eu,fim:1}],(_,r)=>{if(!c||REDE.host!==c)return;if(r?.fim){c.fechou();return}c.avisa('data',r?.m)})}catch{continue}
+    if(REDE.vez!==vez){s.fecha();return}chegouNoServidor=true;
+    c=ligacao('jdp1-'+cod,o=>s.manda(base+'h',{de:eu,...o}));Object.assign(REDE,{eu,host:c,peer:{destroy(){c.close();s.fecha()}}});
+    c.on('data',m=>{c.visto=Date.now();recebe(m,c.peer)});c.on('close',()=>{if(REDE.host===c)caiu()});s.aoCair=()=>c.fechou();
+    for(let k=0;k<12&&REDE.vez===vez&&!REDE.pronto;k++){if(k%4==0)manda(c,{t:'oi',v:PROTO,c:meuCartao()});await new Promise(r=>setTimeout(r,500))}
+    if(REDE.vez!==vez||REDE.pronto)return;REDE.host=null;REDE.peer=null;c.open=false;s.fecha()}
+  if(REDE.vez!==vez)return;sairSala();erroSala(FALHAS[chegouNoServidor?'peer-unavailable':'socket-error'])}
 async function novoPeer(id){const P=await pegarPeer(),op=window.REDE_TESTE||{debug:0};return new Promise((ok,no)=>{const p=id?new P(id,op):new P(op);let fim=false;const t=setTimeout(()=>{if(!fim){fim=true;p.destroy();no({type:'socket-error'})}},15000);p.on('open',()=>{if(!fim){fim=true;clearTimeout(t);ok(p)}});p.on('error',e=>{if(!fim){fim=true;clearTimeout(t);p.destroy();no(e)}else if(REDE.peer===p)problema(e)});p.on('disconnected',()=>{if(REDE.peer===p&&!p.destroyed)setTimeout(()=>{try{if(REDE.peer===p&&p.disconnected&&!p.destroyed)p.reconnect()}catch{}},1500)})})}
-function problema(e){console.warn('sala',e.type);if(!REDE.pronto){sairSala();erroSala(FALHAS[e.type]||'Não deu para entrar. Tente de novo.')}}
+function problema(e){console.warn('sala',e.type);if(!REDE.pronto){if(REDE.papel=='visita'){entrarReserva(REDE.cod,REDE.vez);return}sairSala();erroSala(FALHAS[e.type]||'Não deu para entrar. Tente de novo.')}}
 async function criarSala(){if(emSala())return;$('screar').disabled=$('sentrar').disabled=true;$('serro').textContent='';$('sespera').hidden=false;
-  for(let k=0;k<4;k++){const cod=[...crypto.getRandomValues(new Uint32Array(5))].map(v=>LETRAS[v%LETRAS.length]).join('');try{const p=await novoPeer('jdp1-'+cod);Object.assign(REDE,{papel:'host',cod,eu:p.id,peer:p,pronto:true,duelo:false});p.on('connection',chegou);$('sespera').hidden=true;$('screar').disabled=$('sentrar').disabled=false;desenharSala();return}catch(e){if(e?.type!='unavailable-id'){erroSala(FALHAS[e?.type]||'Não consegui criar a sala. Veja a internet e tente de novo.');return}}}erroSala('Não consegui criar a sala. Tente de novo.')}
+  const vez=++REDE.vez;
+  for(let k=0;k<4;k++){const cod=[...crypto.getRandomValues(new Uint32Array(5))].map(v=>LETRAS[v%LETRAS.length]).join('');try{const p=await novoPeer('jdp1-'+cod);Object.assign(REDE,{papel:'host',cod,eu:p.id,peer:p,pronto:true,duelo:false});p.on('connection',chegou);ouvirReserva(cod,vez);$('sespera').hidden=true;$('screar').disabled=$('sentrar').disabled=false;desenharSala();return}catch(e){if(REDE.vez!==vez)return;if(e?.type!='unavailable-id'){
+      /* sem o serviço das salas: abre só pelo caminho reserva */
+      Object.assign(REDE,{papel:'host',cod,eu:'jdp1-'+cod,pronto:false,duelo:false});const n=await ouvirReserva(cod,vez);if(REDE.vez!==vez)return;
+      if(n){REDE.pronto=true;$('sespera').hidden=true;$('screar').disabled=$('sentrar').disabled=false;desenharSala();return}
+      sairSala();erroSala(FALHAS[e?.type]||'Não consegui criar a sala. Veja a internet e tente de novo.');return}}}erroSala('Não consegui criar a sala. Tente de novo.')}
 async function entrarSala(){if(emSala())return;const cod=$('scod').value.toUpperCase().replace(/[^A-Z]/g,'');if(cod.length!=5){erroSala('O código tem 5 letras.');return}$('screar').disabled=$('sentrar').disabled=true;$('serro').textContent='';$('sespera').hidden=false;
-  try{const p=await novoPeer();Object.assign(REDE,{papel:'visita',cod,eu:p.id,peer:p,pronto:false});const c=REDE.host=p.connect('jdp1-'+cod,{reliable:true,serialization:'json'});const t=setTimeout(()=>{if(REDE.host===c&&!REDE.pronto)problema({type:'webrtc'})},16000);
-    c.on('open',()=>manda(c,{t:'oi',v:PROTO,c:meuCartao()}));c.on('data',m=>{if(REDE.host!==c)return;c.visto=Date.now();if(m?.t=='sala')clearTimeout(t);recebe(m,c.peer)});c.on('close',()=>{if(REDE.host===c)caiu()});c.on('error',()=>{})}
-  catch(e){sairSala();erroSala(FALHAS[e?.type]||'Não consegui conectar. Veja a internet e tente de novo.')}}
+  const vez=++REDE.vez;Object.assign(REDE,{papel:'visita',cod,pronto:false});
+  try{const p=await novoPeer();if(REDE.vez!==vez){p.destroy();return}Object.assign(REDE,{papel:'visita',cod,eu:p.id,peer:p,pronto:false});const c=REDE.host=p.connect('jdp1-'+cod,{reliable:true,serialization:'json'});const t=setTimeout(()=>{if(REDE.host===c&&!REDE.pronto)entrarReserva(cod,vez)},8000);
+    c.on('open',()=>manda(c,{t:'oi',v:PROTO,c:meuCartao()}));c.on('data',m=>{if(REDE.host!==c)return;c.visto=Date.now();if(m?.t=='sala')clearTimeout(t);recebe(m,c.peer)});c.on('close',()=>{if(REDE.host!==c)return;if(REDE.pronto)caiu();else entrarReserva(cod,vez)});c.on('error',()=>{})}
+  catch(e){console.warn('sala',e?.type);entrarReserva(cod,vez)}}
 function caiu(){const p=REDE.pronto;sairSala();if(p)aviso('A sala fechou.');else erroSala('A sala não respondeu.')}
-function sairSala(){for(const o of [...OUTROS.keys()])tirarOutro(o);const p=REDE.peer;Object.assign(REDE,{papel:'',cod:'',eu:'',peer:null,host:null,pronto:false,duelo:false});REDE.con.clear();try{p?.destroy()}catch{}$('sespera').hidden=true;$('screar').disabled=$('sentrar').disabled=false;desenharSala()}
+function sairSala(){for(const o of [...OUTROS.keys()])tirarOutro(o);const p=REDE.peer;REDE.vez++;const fechos=REDE.fechos.splice(0);Object.assign(REDE,{papel:'',cod:'',eu:'',peer:null,host:null,pronto:false,duelo:false});REDE.con.clear();for(const f of fechos)try{f()}catch{}try{p?.destroy()}catch{}$('sespera').hidden=true;$('screar').disabled=$('sentrar').disabled=false;desenharSala()}
 /* anfitrião: alguém bateu na porta */
 function chegou(c){c.on('data',m=>{c.visto=Date.now();if(REDE.papel!='host')return;if(m?.t=='oi'){if(REDE.con.has(c.peer))return;if(m.v!==PROTO){manda(c,{t:'nao',x:'As versões do jogo são diferentes. Atualizem os dois.'});return}if(REDE.con.size>=MAXJ-1){manda(c,{t:'nao',x:'A sala já está cheia.'});return}REDE.con.set(c.peer,c);c.cartao=cartao(m.c);porOutro(c.peer,c.cartao);lista();conquista(`${c.cartao.nome} entrou!`,'Vocês estão jogando juntos','poder');return}
     if(!REDE.con.has(c.peer))return;if(!m||typeof m!='object')return;m.de=c.peer;if(m.t=='c'){c.cartao=cartao(m.c);porOutro(c.peer,c.cartao);lista();return}if(m.t=='d'&&m.para!==REDE.eu){const q=REDE.con.get(m.para);if(q&&REDE.duelo)manda(q,m);return}if(m.t!='d'&&m.t!='p')paraTodos(m,c.peer);recebe(m,c.peer)});
