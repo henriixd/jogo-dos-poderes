@@ -1,0 +1,199 @@
+{
+"v": "0.6.1",
+"casca": 1,
+"notas": [
+"O jogo agora se atualiza sozinho: baixa só o que mudou, no PC e no celular.",
+"Jogar junto: até 4 pessoas na mesma sala, com código de 5 letras.",
+"Elementos novos: água, terra, luz e sombra."
+],
+"arquivos": {
+"animacoes.glb": {
+"h": "e5fb8e21d5568776fadacca38393756aa2bf8f6948c68fa4308ccedf7f79f95d",
+"t": 2790700
+},
+"aoi.glb": {
+"h": "8c9807f72b4438bd4dd35269cdcca568bcc5811ac1fb60f873839bab20e0d1ca",
+"t": 1266636
+},
+"castelo.glb": {
+"h": "e276e8abce686f3a78740f32e689219305b22e94fb1fb0a31e5d13454624605c",
+"t": 2956928
+},
+"ceu.webp": {
+"h": "b76c239c07c14f4529059a1a058e44de4a8434fcb872c29445c9fa74d28c6ec8",
+"t": 195052
+},
+"feras/dentes.glb": {
+"h": "be20533e0cbae515fc7b019702a7ff5442b8dd6aa39d71d4107e1bfe66425346",
+"t": 436396
+},
+"feras/dragao.glb": {
+"h": "3d208d1fc3eb3a42051c00a5642fb7679a3aada4555287fd8d3dbadffe2cea3b",
+"t": 709472
+},
+"feras/dragaochines.glb": {
+"h": "e76042e103de27532059c8c375f60595bf3a351a84e1b205a67cf0052d78e953",
+"t": 799632
+},
+"feras/fenix.glb": {
+"h": "dc3e35751d396f1426fca3e5ffcc5528c9be08c830c185d0e634ebbfefaf7c31",
+"t": 786484
+},
+"feras/golem.glb": {
+"h": "504222f94f5d20726a4af87d0c34daa981c1c5e626e721c43c43fd3794557ed3",
+"t": 814380
+},
+"feras/grifo.glb": {
+"h": "92c25da56a77faa26adb0575304339d92a07ed92f86c72c3d046bf4b4592938b",
+"t": 685780
+},
+"feras/hidra.glb": {
+"h": "b812b478d2ba3904ba47f84b33945e7f5ca56783ebcda707162ba3cab34e7b04",
+"t": 754708
+},
+"feras/kraken.glb": {
+"h": "630b94cf7aa211dd63a185524889983462d847a6bad7ed3d158bccd874d4191e",
+"t": 737140
+},
+"feras/lobisomem.glb": {
+"h": "21e533241bb0ffc24f304fe8d2bd72303c50d9e631ce23c14a35a684792287b8",
+"t": 792892
+},
+"feras/raptor.glb": {
+"h": "fb2e43b19929f06b807f5fe114aff430a2e1aa1ec98572a4d8a3b34f711a4000",
+"t": 743220
+},
+"feras/serpe.glb": {
+"h": "54d5060f5734a11e38520dd598f0ddc335d83f9c2aff2cf5e2229263b9624335",
+"t": 762244
+},
+"feras/trex.glb": {
+"h": "8bb1d7308dc91691c6ab830ea63daf8d7959b378ba645ebc6b7fd9cb1974be5e",
+"t": 585512
+},
+"feras/yeti.glb": {
+"h": "2e3cd1c8c9501b067e53437800676d10fc5aff65c0cead4d1dd49db6f9e32e03",
+"t": 764776
+},
+"fontes/fontes.css": {
+"h": "cc14ce6c828d61bb127e500abed7334a9c46a918be3147454df69d9f6272c1df",
+"t": 320
+},
+"fontes/lilita-one-latin-400-normal.woff2": {
+"h": "d2575d4fa3632580aafcbcdf6978b3b57e144b90cf5bd9c2c98194f28b869704",
+"t": 10672
+},
+"fontes/nunito-latin-600-normal.woff2": {
+"h": "45f437de32ff5973eb5616b43c1308bf9fe897442f3d78a603c4cd0a06d66573",
+"t": 16556
+},
+"fontes/nunito-latin-800-normal.woff2": {
+"h": "2363d3ed037283ebb961e8c4b4917e40a8bc8853cf9965cf1ea7b4daa1df630a",
+"t": 16520
+},
+"haru.glb": {
+"h": "c2d697f4175768c769589bfa17c6b67e845c896dc1c0184c35a0b352fe3be97a",
+"t": 1424920
+},
+"index.html": {
+"h": "7bebda058a99c43d993da92572a57a4e38d703008bb8a31fe4235ebc362760bb",
+"t": 407300
+},
+"kai.glb": {
+"h": "2e05f3012af1676d99ec8fba142fe01995894862e0847742ae74810acdfd13d8",
+"t": 1281388
+},
+"lia.glb": {
+"h": "67c75b12fea97fecafe163fdd83a4046b9c900b43b1afb05072b51d5ab076cbb",
+"t": 1261500
+},
+"lib/loaders/GLTFLoader.js": {
+"h": "d073b438e6a07e1359741dd5d6c76c953420cc0d4fd84eb1bdde94315540e6a3",
+"t": 108522
+},
+"lib/three.module.js": {
+"h": "76dea8151bc9352aef3528b4262e249b2604f62543828328db978d060d61a495",
+"t": 1272972
+},
+"lib/utils/BufferGeometryUtils.js": {
+"h": "9be041e96308775d00e2695cc607645b9a9b64fd7c0e759dd8f7c00a8d92becb",
+"t": 31906
+},
+"lib/utils/SkeletonUtils.js": {
+"h": "83748c5072a5ce96e9d68d8efda908a1f1a06c0b5fd2618edc3e54a361a8fd5b",
+"t": 8007
+},
+"mika.glb": {
+"h": "583a5e069b93129295792284ab07d2329f22143491fd1e869a17011434d137b3",
+"t": 1219004
+},
+"mundo.glb": {
+"h": "c08495663d8fdd96401f2e4f550c5c90cfde22fef906f535b3f5ef48e5b520d2",
+"t": 4948608
+},
+"musicas.mp3": {
+"h": "e4aef50d3512952749f71afecfe12c8ebfd97a3c1f47c54326ba78e6b67fad4b",
+"t": 4099680
+},
+"peerjs.min.js": {
+"h": "95f57b9e94e1b96c829145b3f3ef0d04b332c9bda0567e144bed70d13712e3d0",
+"t": 86909
+},
+"presos/bento.glb": {
+"h": "fa8403c6919a32c02cd8004dcbcb9f484813bbd815925398a561888ffab7409c",
+"t": 1458216
+},
+"presos/cida.glb": {
+"h": "c5ca5e371ee7a624e1a3f4aa757aa253c0ac07045bd0b48cf365469948662a7f",
+"t": 1470784
+},
+"presos/clara.glb": {
+"h": "ab19edf4bf75197520e272d555f7a227ede55be2ef8415277f1e1a5ab0c360b3",
+"t": 1305036
+},
+"presos/jonas.glb": {
+"h": "f454c0e065fc761030a4bde502f40a7412aaf75ab7b40f78e81d5df1829a394f",
+"t": 1467752
+},
+"presos/teo.glb": {
+"h": "37ba32abc43fbc3248d72f9ff4c17131f33336b7e0e1dd3ef2b6a1a5290c7c1b",
+"t": 1594668
+},
+"rei.glb": {
+"h": "f4e35b03caae80ac884a5cebc241331e0c349e5eabbc6ff6cc673d00a10370f0",
+"t": 1467700
+},
+"rosa.glb": {
+"h": "5e9486a25bdd996a59129582cf75d1d46168587ed64e22a2269f106e9c8eba73",
+"t": 2007352
+},
+"rua.webp": {
+"h": "703f7d7d3776add39c073ee0eb70b2dad2c6d2473ebc50732108baea86fc0902",
+"t": 27148
+},
+"shibu.glb": {
+"h": "c2eda5dafad6d0b9e8f638a82a953994f4fa0b3376b0d352ed412288860ddc5d",
+"t": 1443428
+},
+"shino.glb": {
+"h": "5e48af56ed3b935b71dc944fd7c0025d67158a6e3319e50a86a5814e36d104b9",
+"t": 1309228
+},
+"sons.mp3": {
+"h": "b2faa1b82c9b9f7dac2ef01812dd52ac7cafc03af80b6599aeabd8d9077130ca",
+"t": 1409400
+},
+"vita.glb": {
+"h": "484a9a584101b5951dcbc929c3f4479597359e8d4e5c253673771e9a6f7e496d",
+"t": 1325632
+},
+"vitoria.glb": {
+"h": "f99d3a9b0447c8311975df3efa7c267ca879d95da1c420dcff31ccf23ecccbac",
+"t": 1296420
+},
+"vozes.mp3": {
+"h": "78f542bf623bfe6400afb86ae4747749681dcf78cfa7142b5eb91a3cb3b1e50d",
+"t": 8588880
+}
+}
+}
