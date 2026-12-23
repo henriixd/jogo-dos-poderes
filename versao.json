@@ -1,9 +1,13 @@
 {
-"v": "0.6.2",
+"v": "0.6.3",
 "casca": 1,
 "notas": [
-"Luz, sombra, água e terra não soltam mais faíscas de raio: cada elemento tem o próprio brilho.",
-"O inimigo atingido pela luz brilha dourado; pela sombra, roxo."
+"Primeira pessoa nova: suas mãos aparecem sempre, com o brilho do seu elemento",
+"A câmera balança ao andar e correr, sente a queda e treme no soco (dá para regular na pausa)",
+"Voo rápido com braços esticados e riscos de vento",
+"O soco vai certinho para o centro da mira",
+"Mira nova: fica vermelha no inimigo e marca quando você acerta",
+"Seta vermelha mostra de onde veio o golpe"
 ],
 "arquivos": {
 "animacoes.glb": {
@@ -95,8 +99,8 @@
 "t": 1424920
 },
 "index.html": {
-"h": "6fc3cb01b61a87f55b7cef450a389b6d2c229e2f25894910e057bcb5b5cbca20",
-"t": 408176
+"h": "0164a0901de36f8b8e179ae8efb85aa68bb776a55ce0fc8ad4992b580d09d752",
+"t": 420471
 },
 "kai.glb": {
 "h": "2e05f3012af1676d99ec8fba142fe01995894862e0847742ae74810acdfd13d8",
