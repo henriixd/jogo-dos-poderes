@@ -187,7 +187,7 @@ select{font:800 16px Nunito,sans-serif;min-height:42px;border:0;border-radius:10
     <p>Cada conta nasce com um personagem e um elemento sorteados. Eles são seus para sempre.</p>
     <div id="lista" hidden></div>
     <button id="jogar" disabled>Carregando…</button>
-    <p id="cred">Personagem Yong, de Dai Yong Xiang. Outros personagens de VRoid Project e H0541yomi (CC0), pixiv e hinzka. Animações do Mixamo, do Quaternius e do jogo. Vila e natureza de Quaternius. Enfeites do castelo de Kay Lousberg. Vozes geradas por computador (Kokoro). Monstros de Grab3D (CC0, feitos com ajuda de IA). Sons e músicas do OpenGameArt (CC0). Céu de aiboom.ai. Versão 0.6.6.</p>
+    <p id="cred">Personagem Yong, de Dai Yong Xiang. Outros personagens de VRoid Project e H0541yomi (CC0), pixiv e hinzka. Animações do Mixamo, do Quaternius e do jogo. Vila e natureza de Quaternius. Enfeites do castelo de Kay Lousberg. Vozes geradas por computador (Kokoro). Monstros de Grab3D (CC0, feitos com ajuda de IA). Sons e músicas do OpenGameArt (CC0). Céu de aiboom.ai. Versão 0.6.7.</p>
   </section>
   <section id="m-nova" hidden>
     <h1>Quem está despertando?</h1>
@@ -1359,7 +1359,7 @@ function passoMundo(dt){caixasPerto();mundoT-=dt;ceuM.position.set(J.p[0],0,-J.p
 const portalPerto=()=>{for(const r in PORTAIS)if(Math.hypot(J.p[0]-PORTAIS[r].p[0],J.p[2]-PORTAIS[r].p[2])<3&&J.p[1]<2)return r;return''};
 function abrirViagem(){const aqui=portalPerto(),l=$('destinos');largarTudo();l.innerHTML='';for(const r of ['vila',...Object.keys(REG)]){const b=document.createElement('button'),n=r=='vila'?'Vila Aurora':REG[r].nome,ok=conhece(r)&&r!=aqui;b.textContent=conhece(r)?n+(r==aqui?' (aqui)':''):'Ainda não descoberto';b.disabled=!ok;b.onclick=()=>{fecharViagem();viajar(r)};l.append(b)}document.body.classList.add('pausado');mostrar('m-viagem');document.exitPointerLock?.()}
 function fecharViagem(){document.body.classList.remove('pausado');mostrar();document.activeElement?.blur();travar()}
-function irPara(x,z,yaw){J.p=[x,altura(x,z)+.1,z];J.vh=[0,0];J.vy=0;J.empurrao=null;voo.on=false;if(yaw!==undefined)J.yaw=J.corpo=yaw;mundoT=0;ultCx=[1e9,0];caixasPerto()}
+function irPara(x,z,yaw){DESL.x=DESL.y=DESL.k=0;J.p=[x,altura(x,z)+.1,z];J.vh=[0,0];J.vy=0;J.empurrao=null;voo.on=false;if(yaw!==undefined)J.yaw=J.corpo=yaw;mundoT=0;ultCx=[1e9,0];caixasPerto()}
 function viajar(r){const p=PORTAIS[r].p;MIS.pausa=true;SOM.toca('portal');$('preto').style.transition='opacity .35s';$('preto').style.opacity=1;EF.depois(.45,()=>{irPara(p[0],p[2]-2.4,180);if(gente.tome?.segue)gente.tome.aparecer(p[0]+1.4,p[2]-2.6,180),gente.tome.segue=true;$('preto').style.opacity=0;conquista(r=='vila'?'Vila Aurora':REG[r].nome,'Você atravessou o portal','portal');EF.depois(.5,()=>{$('preto').style.transition='';MIS.pausa=false})})}
 /* bichos soltos no caminho, para a viagem não ser vazia */
 const BICHOS={gelo:['yeti','dentes'],cinzas:['lobisomem','zumbi'],mar:['bandido','ninja'],sombria:['zumbi','lobisomem','zumbi'],vale:['raptor','raptor'],picos:['dentes','bandido'],'':['bandido','capanga','ninja']};let bichoT=20;
@@ -2172,6 +2172,13 @@ let jpT=0;function jatoPP(dt,e){const {V,PAL}=EF,pal=PAL[e],liga=(voo.fase=='aga
       else EF.nova(p,d,{vida:.26+Math.random()*.14,e0:(e=='terra'?.05:.08)*liga,e1:.012,c0:i?pal[2]:pal[1],c1:pal[1],tipo:e=='gelo'?3:e=='terra'?5:e=='sombra'?1:0,ad:e=='terra'?.1:.6,op:4})}}
   EF.clarear(q.addScaledVector(pf,.6),(2+3*f)*liga,({fogo:0xff8a3a,vento:0x9fffe0,terra:0xffb060,sombra:0xa050ff})[e]||0x8fd8ff)}
 
+/* voo rápido: a câmera ganha embalo. O giro entra aos poucos e continua deslizando depois que o mouse, o dedo ou o controle para */
+const DESL={x:0,y:0,k:0};
+function girarVista(x,y){const g=DESL.k;DESL.x+=x*g;DESL.y+=y*g;J.yaw+=x*(1-g);J.pitch=limite(J.pitch+y*(1-g),-85,85)}
+function deslizar(dt){const trava_=FALA.on||CENA.on||J.caido;if(trava_){DESL.x=DESL.y=DESL.k=0;return}
+  const alvo=voo.on&&entra.correr?limite((Math.hypot(...voo.v)-10)/12,0,1):0;DESL.k+=(alvo-DESL.k)*(1-Math.exp(-dt*(alvo>DESL.k?5:9)));if(DESL.k<.004)DESL.k=0;
+  if(!DESL.x&&!DESL.y)return;const f=1-Math.exp(-dt*(16-12.6*DESL.k)),x=DESL.x*f,y=DESL.y*f;DESL.x-=x;DESL.y-=y;J.yaw+=x;J.pitch=limite(J.pitch+y,-85,85);if(Math.abs(DESL.x)+Math.abs(DESL.y)<.01)DESL.x=DESL.y=0}
+
 /* ---------- controle (Xbox, PlayStation e parecidos) ---------- */
 /* cada botão do controle aperta a tecla equivalente; os menus são percorridos com as setas ou a alavanca */
 const PAD={on:false,ps:false,ant:[],corre:false,rep:0,vida:12,trem:0,fx:0},BOTAO_K={0:'Space',1:'KeyC',2:'KeyE',4:'KeyT',5:'KeyQ',6:'KeyR',7:'KeyF',11:'KeyV'},
@@ -2330,7 +2337,7 @@ const desenhar=()=>{
   sol.target.position.set(J.p[0],J.p[1],-J.p[2]);sol.position.set(J.p[0]-26,J.p[1]+38,-J.p[2]+24);CONTORNO.desenha()};
 function passo(dt){ // no instante do impacto o tempo quase para
   const real=dt;if(camLenta>0){camLenta-=dt;dt*=.12}
-  ler();mover(dt);animar(dt);camera(dt);balanco(dt);maosPP(dt);riscosPP(dt);miraPP(real);if(CENA.on){CENA.camera(real);escuro+=(escuroForcado-escuro)*.03;escurecer()}cam.updateMatrixWorld();FX.zerar();bolaNaMao(dt);rajada(dt);for(const d of bonecos)d.passo(dt);for(const n in gente)gente[n].passo(dt);passoGato(dt);passoPresos();passoMundo(dt);passoRede(dt);if(!CENA.on){MIS.passo(dt);passoRei(dt)}passoElementos(dt);FX.quadro(dt);hud(real)}
+  ler();deslizar(dt);mover(dt);animar(dt);camera(dt);balanco(dt);maosPP(dt);riscosPP(dt);miraPP(real);if(CENA.on){CENA.camera(real);escuro+=(escuroForcado-escuro)*.03;escurecer()}cam.updateMatrixWorld();FX.zerar();bolaNaMao(dt);rajada(dt);for(const d of bonecos)d.passo(dt);for(const n in gente)gente[n].passo(dt);passoGato(dt);passoPresos();passoMundo(dt);passoRede(dt);if(!CENA.on){MIS.passo(dt);passoRei(dt)}passoElementos(dt);FX.quadro(dt);hud(real)}
 let antes=0;
 function laco(t){requestAnimationFrame(laco);const dt=Math.min(.05,(t-antes)/1000||.016);passoToque((t-antes)/1000);antes=t;const cl=document.body.classList;
   passoControle(dt);if(cl.contains('pausado')){if(emSala())passoRede(dt);return}
@@ -2351,7 +2358,7 @@ addEventListener('keydown',e=>{if(!jogando())return;if(e.code=='Escape'&&travaFa
   if(!e.repeat){if(['KeyE','Enter','Space'].includes(e.code)&&avancar())return;if(CENA.on||FALA.on)return;if(e.code=='KeyV')trocar();if(e.code in TECLAS_G)usarGolpe(TECLAS_G[e.code]);if(e.code=='Space')voarJa();if(e.code=='KeyE'&&!usarE())socarJa('Esquerda');if(['KeyC','ControlLeft','ControlRight'].includes(e.code))esquivar()}tecla[e.code]=true});
 addEventListener('keyup',e=>{tecla[e.code]=false;if(e.code in TECLAS_G)largarGolpe(TECLAS_G[e.code]);if(e.code=='Space')soltarVoo()});
 function largarTudo(){for(const k in tecla)tecla[k]=false;largarRaio();soltarVoo();largarBola();largarDupla();sobre.segura=false}addEventListener('blur',largarTudo);
-const olhar=(x,y,s)=>{if(FALA.on||CENA.on||J.caido)return;J.yaw+=x*s;J.pitch=limite(J.pitch+y*s,-85,85)};
+const olhar=(x,y,s)=>{if(FALA.on||CENA.on||J.caido)return;girarVista(x*s,y*s)};
 const tela=$('tela');
 let travaFalhou=false,recusas=0,pular1=false;
 const travar=()=>{if(document.body.classList.contains('toque')||travaFalhou||PAD.on)return;const falha=()=>{if(++recusas>2)travaFalhou=true}; // sem prender o mouse: arrastar olha, E soca
@@ -2394,6 +2401,6 @@ let vestirConta=null;const hot=window.claude?.hot,iniciar=()=>{
       const u=contas[contas.length-1];if(u)await vestirConta(u);for(const c of contas)if(!c.foto){conta=c;await vestirConta(c);fotografarConta();conta=null}if(u)await vestirConta(u);listar();$('jogar').focus();ren.compile(cena,cam);requestAnimationFrame(laco);baixarFeras()})
     .catch(e=>{console.error(e);$('jogar').textContent='O jogo não carregou. Recarregue a página'})};
 hot?.ready?hot.ready(iniciar):iniciar();
-window.jogo={ren,cena,J,REG,porCoisas,REDE,OUTROS,passoRede,criarSala,entrarSala,sairSala,abrirSala,PAD,passoControle,PRESOS,PAPO_PRESO,no,naArena,irPara,viajar,PORTAIS,altura,CHEFES,FERAS,LISTA_CHEFES,FEITOS,LUZ,abrirViagem,TIPOS,TODOS,ALVOS,COISAS,CELAS,DO,TABELA,ELEM,chefinho,soltarCapangas,FINAL2:()=>FINAL2(),festao,AJUSTE,prenderNoSalao,passo,desenhar,camera,tecla,cam,socar,animar,golpe:()=>golpe,FX,EF,SOM,MALAKAR:()=>malakar,esquivar,legenda,FINAL:()=>FINAL(),COMECO:()=>COMECO(),papo,RONDA,trevas,ondas,chaveVoz,VOZES,FOTOS,skill:()=>skill,voo,apertarVoo,soltarVoo,telhado,bonecos,sobre,gente,MIS,MISSOES,FALA,CENA,contas,usarGolpe,largarGolpe,recarga,tropa,capitao:()=>capitao,conta:()=>conta,entrarNaConta,novaConta,sairDaConta,elemento:e=>{conta.elem=e;hudGolpes()},vestirConta:c=>vestirConta(c),caixas,supremo:()=>supremo,aneis,gato:()=>gato,mata:()=>{for(const d of vivos())if(!d.treino)d.ferir(99)}};
+window.jogo={ren,cena,J,REG,girar:(x,y)=>olhar(x,y,1),porCoisas,REDE,OUTROS,passoRede,criarSala,entrarSala,sairSala,abrirSala,PAD,passoControle,PRESOS,PAPO_PRESO,no,naArena,irPara,viajar,PORTAIS,altura,CHEFES,FERAS,LISTA_CHEFES,FEITOS,LUZ,abrirViagem,TIPOS,TODOS,ALVOS,COISAS,CELAS,DO,TABELA,ELEM,chefinho,soltarCapangas,FINAL2:()=>FINAL2(),festao,AJUSTE,prenderNoSalao,passo,desenhar,camera,tecla,cam,socar,animar,golpe:()=>golpe,FX,EF,SOM,MALAKAR:()=>malakar,esquivar,legenda,FINAL:()=>FINAL(),COMECO:()=>COMECO(),papo,RONDA,trevas,ondas,chaveVoz,VOZES,FOTOS,skill:()=>skill,voo,apertarVoo,soltarVoo,telhado,bonecos,sobre,gente,MIS,MISSOES,FALA,CENA,contas,usarGolpe,largarGolpe,recarga,tropa,capitao:()=>capitao,conta:()=>conta,entrarNaConta,novaConta,sairDaConta,elemento:e=>{conta.elem=e;hudGolpes()},vestirConta:c=>vestirConta(c),caixas,supremo:()=>supremo,aneis,gato:()=>gato,mata:()=>{for(const d of vivos())if(!d.treino)d.ferir(99)}};
 }
 </script></body></html>

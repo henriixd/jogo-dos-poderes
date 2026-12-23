@@ -1,10 +1,8 @@
 {
-"v": "0.6.6",
+"v": "0.6.7",
 "casca": 1,
 "notas": [
-"Mãos na corrida arrumadas: punho fechado de verdade",
-"Mãos ao andar mais soltas, sem o pulso torcido",
-"Sumiram os risquinhos e pontinhos na pele"
+"Voo rápido mais gostoso: a câmera ganha embalo e desliza nas curvas"
 ],
 "arquivos": {
 "animacoes.glb": {
@@ -96,8 +94,8 @@
 "t": 1424920
 },
 "index.html": {
-"h": "135593ca477dfc73888c59b986d09a2a5b63080435560f160bc791752ce2bf43",
-"t": 434553
+"h": "351d92f062ef516ca3927c866e2f3ef58ab3195736c9c5ba34e3b9cab8486a71",
+"t": 435345
 },
 "kai.glb": {
 "h": "2e05f3012af1676d99ec8fba142fe01995894862e0847742ae74810acdfd13d8",
