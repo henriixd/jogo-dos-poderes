@@ -1,8 +1,15 @@
 {
-"v": "0.7.1",
+"v": "0.8.0",
 "casca": 1,
 "notas": [
-"Jogar junto agora tem um caminho reserva para quando cada um está em uma rede diferente"
+"Celular bem mais leve: o jogo se ajusta sozinho ao seu aparelho",
+"Celular bonito igual ao PC, com as mesmas linhas, luz e nitidez",
+"Botões novos no celular: em leque, transparentes, e acendem no toque",
+"A alavanca nasce onde você encosta o dedo; empurre até o fim para correr",
+"Segure o soco para continuar batendo; arraste no golpe para mirar",
+"Nível de respeito ao lado da vida: suba lutando, explorando e fazendo missões",
+"Jogando junto, os dois lutam contra os mesmos inimigos e fazem a missão em dupla",
+"Se um cair e o amigo estiver perto, ele levanta e a luta continua"
 ],
 "arquivos": {
 "animacoes.glb": {
@@ -94,8 +101,8 @@
 "t": 1424920
 },
 "index.html": {
-"h": "e5d7c6e59a72ef64442439caeb0eda16315b60efac112a9b8b335721cfd792ff",
-"t": 469984
+"h": "b2bdda7062a034de0f698024175286c5ab2bcf12e7bf1f63352c14f4763fa64c",
+"t": 503451
 },
 "kai.glb": {
 "h": "2e05f3012af1676d99ec8fba142fe01995894862e0847742ae74810acdfd13d8",
